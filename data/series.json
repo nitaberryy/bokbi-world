@@ -395,6 +395,19 @@
       ]
     },
     {
+      "title": "อวสานเนตรนารี (Nednari) — Film",
+      "year": 2023,
+      "artist": "Fourth",
+      "description": "Fourth appears in this Thai horror film about a group of scouts lost in an abandoned camp. Official trailer only; the full film is not hosted here.",
+      "poster": "https://i.ytimg.com/vi/qGnzvywxZDw/maxresdefault.jpg",
+      "episodes": [
+        {
+          "title": "Official Trailer — Major Group",
+          "url": "https://www.youtube.com/watch?v=qGnzvywxZDw"
+        }
+      ]
+    },
+    {
       "title": "เขียนรักด้วยยางลบ (My Love Mix-Up!)",
       "year": 2024,
       "artist": "GeminiFourth",
@@ -733,6 +746,39 @@
       ]
     },
     {
+      "title": "Bites of Promise",
+      "year": 2025,
+      "artist": "GeminiFourth",
+      "description": "Gemini and Fourth play Gem and Folk in this six-episode micro-series. All six original GMMTV OFFICIAL Shorts, arranged from episode 1 to 6.",
+      "poster": "https://i.ytimg.com/vi/5HqRtRc5n00/maxresdefault.jpg",
+      "episodes": [
+        {
+          "title": "EP.1 | ร้านประจำที่ไม่ประจำ?",
+          "url": "https://www.youtube.com/watch?v=awOWFGDL4Wk"
+        },
+        {
+          "title": "EP.2 | อดีตที่คลุมเครือ?",
+          "url": "https://www.youtube.com/watch?v=vMhHTqpmWGg"
+        },
+        {
+          "title": "EP.3 | นัดที่ถูกลืม?",
+          "url": "https://www.youtube.com/watch?v=7UkOdyrY6pw"
+        },
+        {
+          "title": "EP.4 | รอยร้าวประสาน?",
+          "url": "https://www.youtube.com/watch?v=DsBPMUW6gKE"
+        },
+        {
+          "title": "EP.5 | เบื้องหลังของเบื้องหลัง?",
+          "url": "https://www.youtube.com/watch?v=QWS78kmOEms"
+        },
+        {
+          "title": "EP.6 | นัดที่เฝ้ารอ",
+          "url": "https://www.youtube.com/watch?v=I4jQq-HJKN0"
+        }
+      ]
+    },
+    {
       "title": "เด็กชายไม่ไปสวรรค์ (Ticket to Heaven)",
       "year": 2026,
       "artist": "GeminiFourth",
@@ -850,6 +896,75 @@
         {
           "title": "EP.6 [4/4]",
           "url": "https://www.youtube.com/watch?v=Ib-ulqtPFHY"
+        }
+      ]
+    },
+    {
+      "title": "กฤษดาพาราไดซ์ (Kijsada Paradise) — Film",
+      "year": 2026,
+      "artist": "Fourth",
+      "description": "Fourth takes on a lead role in a horror-comedy film about friends exploring an abandoned water park. Official teaser and trailer from 13 Studio, with English subtitles; the full film is not hosted here.",
+      "poster": "https://i.ytimg.com/vi/pIwWlvF3x3g/maxresdefault.jpg",
+      "episodes": [
+        {
+          "title": "Official Teaser [Eng Sub]",
+          "url": "https://www.youtube.com/watch?v=17cDY0OVFEI"
+        },
+        {
+          "title": "Official Trailer [Eng Sub]",
+          "url": "https://www.youtube.com/watch?v=pIwWlvF3x3g"
+        }
+      ]
+    },
+    {
+      "title": "ปาฏิหาริย์ข้ามกาลเวลา (Scarlet Heart Ullavee)",
+      "year": 2026,
+      "artist": "Fourth",
+      "description": "Fourth stars as Prince Jom Harn (จอมหาญ) in the ensemble historical fantasy drama. Official trailer only for now. Fourth-focused episode scenes will be added once their parts and timestamps are verified.",
+      "poster": "https://i.ytimg.com/vi/q0KVndy_O3E/maxresdefault.jpg",
+      "episodes": [
+        {
+          "title": "Official Trailer — GMMTV",
+          "url": "https://www.youtube.com/watch?v=q0KVndy_O3E"
+        }
+      ]
+    },
+    {
+      "title": "พายยกกำลังเจ็ด (Pie and the 7 Witches) — Upcoming",
+      "year": 2027,
+      "artist": "Fourth",
+      "description": "Announced in the GMMTVNEXT 2027 lineup. Fourth stars in the upcoming series. Official 2026 announcement pilot only; episode links will be added after release.",
+      "poster": "https://i.ytimg.com/vi/OVggdEwHBaU/maxresdefault.jpg",
+      "episodes": [
+        {
+          "title": "Official Pilot | GMMTVNEXT",
+          "url": "https://www.youtube.com/watch?v=OVggdEwHBaU"
+        }
+      ]
+    },
+    {
+      "title": "Shooting Stars — Upcoming",
+      "year": 2027,
+      "artist": "Gemini",
+      "description": "Gemini and Tu star in the upcoming Thai adaptation of Shooting Stars, announced for GMMTVNEXT 2027. Official 2026 announcement pilot only; no released episode links added.",
+      "poster": "https://i.ytimg.com/vi/VkvBxxLEnCY/maxresdefault.jpg",
+      "episodes": [
+        {
+          "title": "Official Pilot | GMMTVNEXT",
+          "url": "https://www.youtube.com/watch?v=VkvBxxLEnCY"
+        }
+      ]
+    },
+    {
+      "title": "เทวดามาขอพร (The HALO) — Upcoming",
+      "year": 2027,
+      "artist": "GeminiFourth",
+      "description": "Gemini and Fourth join the ensemble cast of this fantasy series announced in the GMMTVNEXT 2027 lineup. Official 2026 announcement pilot only; no released episode links added.",
+      "poster": "https://i.ytimg.com/vi/BxoDDMjgyE0/maxresdefault.jpg",
+      "episodes": [
+        {
+          "title": "Official Pilot | GMMTVNEXT",
+          "url": "https://www.youtube.com/watch?v=BxoDDMjgyE0"
         }
       ]
     }
