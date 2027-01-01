@@ -6,14 +6,20 @@ const categoryFilter = document.getElementById("categoryFilter");
 const artistFilter = document.getElementById("artistFilter");
 
 let videos = [];
+let socialPosts = [];
+let socialReady = false;
+let socialLoadFailed = false;
 let selectedYear = "all";
-let selectedView = new URLSearchParams(window.location.search).get("view") === "milestones"
-    ? "milestones" : "videos";
+const requestedView = new URLSearchParams(window.location.search).get("view");
+let selectedView = ["milestones","social"].includes(requestedView) ? requestedView : "videos";
 let videoLoadFailed = false;
 let videosReady = false;
 
 const videosView = document.getElementById("videosView");
 const milestonesView = document.getElementById("milestonesView");
+const socialView = document.getElementById("socialView");
+const socialContribute = document.getElementById("socialContribute");
+const platformOptions = ["Instagram","X","TikTok","YouTube"];
 const archiveViewNote = document.getElementById("archiveViewNote");
 const collectionHeading = document.getElementById("collectionHeading");
 const archiveResults = document.getElementById("archiveResults");
@@ -626,22 +632,27 @@ const milestones = [
 ];
 
 function currentCollection() {
-    return selectedView === "milestones" ? milestones : videos;
+    return selectedView === "social" ? socialPosts : selectedView === "milestones" ? milestones : videos;
 }
 
 function updateViewUI() {
     const isMilestones = selectedView === "milestones";
-    videosView.classList.toggle("active", !isMilestones);
-    videosView.setAttribute("aria-pressed", String(!isMilestones));
-    milestonesView.classList.toggle("active", isMilestones);
-    milestonesView.setAttribute("aria-pressed", String(isMilestones));
-    archiveViewNote.textContent = isMilestones
+    const isSocial = selectedView === "social";
+    for (const [button, view] of [[videosView,"videos"],[milestonesView,"milestones"],[socialView,"social"]]) {
+        button.classList.toggle("active", selectedView === view);
+        button.setAttribute("aria-pressed", String(selectedView === view));
+    }
+    socialContribute.hidden = !isSocial;
+    categoryFilter.setAttribute("aria-label", isSocial ? "Social media platform" : "Category");
+    archiveViewNote.textContent = isSocial
+        ? "Public posts and clips from artists, official accounts and credited fans. Browse by posted date when confirmed, or the documented date when the original date is unavailable."
+        : isMilestones
         ? "Memory Lane ♡ Selected milestones from their journey, with documented dates and original public sources."
         : "Browse the full collection of videos and public appearances, year by year.";
-    collectionHeading.textContent = isMilestones ? "Major Milestones" : "Archived Videos";
-    searchInput.placeholder = isMilestones
-        ? "Search milestones, series, concerts..."
-        : "Search videos, interviews, events...";
+    collectionHeading.textContent = isSocial ? "Social Memories ♡" : isMilestones ? "Major Milestones" : "Archived Videos";
+    searchInput.placeholder = isSocial
+        ? "Search posts, clips, accounts..."
+        : isMilestones ? "Search milestones, series, concerts..." : "Search videos, interviews, events...";
 }
 
 function switchView(view) {
@@ -650,7 +661,7 @@ function switchView(view) {
     updateViewUI();
     updateCategories();
     const url = new URL(window.location.href);
-    if (view === "milestones") url.searchParams.set("view", "milestones");
+    if (view !== "videos") url.searchParams.set("view", view);
     else url.searchParams.delete("view");
     history.replaceState(null, "", url);
     displayVideos();
@@ -658,6 +669,7 @@ function switchView(view) {
 
 videosView.addEventListener("click", () => switchView("videos"));
 milestonesView.addEventListener("click", () => switchView("milestones"));
+socialView.addEventListener("click", () => switchView("social"));
 
 const allowedArtists = ["all", "Gemini", "Fourth", "GeminiFourth", "Look Khunnoo"];
 
@@ -681,7 +693,7 @@ function initializeArtistFilter() {
 
 function matchesArtistFilter(video, selectedArtist) {
     if (selectedArtist === "all") return true;
-    if (video.milestone && Array.isArray(video.artists)) {
+    if ((video.milestone || video.social) && Array.isArray(video.artists)) {
         return video.artists.includes(selectedArtist);
     }
 
@@ -725,7 +737,10 @@ function safeURL(value) {
             "www.ryt9.com",
             "www.impact.co.th",
             "www.bitec.co.th",
-            "www.gmm-tv.com"
+            "www.gmm-tv.com",
+            "instagram.com", "www.instagram.com",
+            "tiktok.com", "www.tiktok.com", "vm.tiktok.com", "vt.tiktok.com",
+            "cha-pop.com", "www.bandwagon.asia", "the-bl-xpress.com", "www.bl-n.com"
         ];
         return url.protocol === "https:" &&
             allowed.includes(url.hostname)
@@ -791,9 +806,51 @@ async function loadVideos() {
     displayVideos();
 }
 
+// Social memories are curated independently so new posts never overwrite video data.
+function validSocialURL(post) {
+    try {
+        const href = safeURL(post.url);
+        if (!href) return false;
+        const u = new URL(href);
+        const hostname = u.hostname.replace(/^www\./, "");
+        if (post.platform === "Instagram") return hostname === "instagram.com" && /^\/(p|reel)\/[A-Za-z0-9_-]+\/?$/.test(u.pathname);
+        if (post.platform === "X") return ["x.com","twitter.com"].includes(hostname) && /^\/[^/]+\/status\/\d+\/?$/.test(u.pathname);
+        if (post.platform === "TikTok") return hostname === "tiktok.com" && /^\/@[^/]+\/video\/\d+\/?$/.test(u.pathname);
+        if (post.platform === "YouTube") return Boolean(getYouTubeID(href));
+    } catch {}
+    return false;
+}
+async function loadSocialPosts() {
+    try {
+        const response = await fetch("../data/social.json", {cache:"no-store"});
+        if (!response.ok) throw new Error("Social memories unavailable");
+        const data = await response.json();
+        const seen = new Set();
+        socialPosts = (Array.isArray(data.posts) ? data.posts : []).filter(post => {
+            if (!post || !platformOptions.includes(post.platform) || typeof post.title !== "string" ||
+                typeof post.creator !== "string" || !post.creator.trim() ||
+                !/^\d{4}-\d{2}-\d{2}$/.test(post.date) || !formatDate(post.date) || !validSocialURL(post)) return false;
+            const u = new URL(post.url);
+            const key = post.platform === "YouTube" ? "youtube:"+getYouTubeID(post.url) : u.hostname.replace(/^www\./,"").replace(/^twitter\.com$/,"x.com")+u.pathname.replace(/\/$/,"");
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        }).map(post => ({...post, social:true, category:post.platform}));
+        socialReady = true;
+    } catch {
+        socialReady = true;
+        socialLoadFailed = true;
+    }
+    createYearButtons();
+    if (selectedView === "social") {
+        updateCategories(false);
+        displayVideos();
+    }
+}
+
 function createYearButtons() {
     yearContainer.replaceChildren();
-    const years = [...videos, ...milestones]
+    const years = [...videos, ...milestones, ...socialPosts]
         .map(video => Number(video.date?.slice(0, 4)))
         .filter(year => Number.isInteger(year) && year >= 1900 && year <= 2100);
 
@@ -830,9 +887,9 @@ function createYearButtons() {
 function updateCategories(reset = true) {
     const previous = reset ? "all" : categoryFilter.value;
     categoryFilter.replaceChildren();
-    const list = selectedView === "milestones"
-        ? [{value:"all", label:"All Categories"}]
-        : defaultCategories;
+    const list = selectedView === "social"
+        ? [{value:"all", label:"All Platforms"}, ...platformOptions.map(value => ({value, label:value === "X" ? "X / Twitter" : value}))]
+        : selectedView === "milestones" ? [{value:"all", label:"All Categories"}] : defaultCategories;
     const existing = new Set();
     list.forEach(({value, label}) => {
         const option = element("option", "", label);
@@ -883,6 +940,13 @@ function displayVideos() {
         return;
     }
 
+    if (selectedView === "social" && (!socialReady || socialLoadFailed)) {
+        archiveResults.textContent = "";
+        archiveContainer.replaceChildren(element("div", "empty-state", socialReady
+            ? "We couldn't load our social memories. Please try again later ♡"
+            : "Loading social memories... ♡"));
+        return;
+    }
     const collection = currentCollection();
     const filteredVideos = collection.filter(video => {
         const date = new Date(video.date + "T00:00:00Z");
@@ -900,6 +964,8 @@ function displayVideos() {
             video.category,
             video.artist,
             video.creator,
+            video.platform,
+            video.date,
             video.dateLabel,
             ...(Array.isArray(video.tags) ? video.tags : [])
         ].join(" ").toLowerCase().includes(search);
@@ -913,7 +979,7 @@ function displayVideos() {
     );
 
     archiveContainer.replaceChildren();
-    const noun = selectedView === "milestones" ? "milestone" : "video";
+    const noun = selectedView === "social" ? "post" : selectedView === "milestones" ? "milestone" : "video";
     archiveResults.textContent = filteredVideos.length + " " + noun +
         (filteredVideos.length === 1 ? " found" : "s found");
 
@@ -922,7 +988,9 @@ function displayVideos() {
             !collection.some(video => matchesArtistFilter(video, "Look Khunnoo"));
         archiveContainer.appendChild(
             element("div", "empty-state",
-                emptyLookCollection
+                selectedView === "social"
+                    ? "No social memories found ♡ Try another filter or contribute a public post below."
+                    : emptyLookCollection
                     ? "Look Khunnoo's memories are coming soon ♡"
                     : "No memories found ♡ Check back soon!")
         );
@@ -930,6 +998,10 @@ function displayVideos() {
     }
 
     filteredVideos.forEach(video => {
+        if (video.social) {
+            archiveContainer.appendChild(makeSocialCard(video));
+            return;
+        }
         const card = element("article", "video-card");
         const thumbnail = element("div", "video-thumbnail");
 
@@ -1017,6 +1089,50 @@ function displayVideos() {
     });
 }
 
+function makeSocialCard(post) {
+    const card = element("article", "video-card social-card");
+    const thumbnail = element("div", "video-thumbnail social-thumbnail");
+    const symbols = {Instagram:"📷", X:"𝕏", TikTok:"♪", YouTube:"▶"};
+    const label = post.platform === "X" ? "X / Twitter" : post.platform;
+    const mark = element("span", "platform-symbol", symbols[post.platform]);
+    mark.setAttribute("aria-hidden","true");
+    thumbnail.append(mark, element("span","platform-name",label));
+    const id = post.platform === "YouTube" ? getYouTubeID(post.url) : "";
+    if (id) {
+        const image = element("img");
+        image.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+        image.alt = post.title;
+        image.loading = "lazy";
+        image.addEventListener("load", () => {
+            if (image.naturalWidth >= 120) thumbnail.replaceChildren(image);
+        });
+    }
+    const info = element("div", "video-info");
+    info.appendChild(element("small", "", label + " · " + (post.artist || "")));
+    info.appendChild(element("h3", "", post.title));
+    if (post.description) info.appendChild(element("p", "", post.description));
+    info.appendChild(element("p", "", (post.official ? "Official account: " : "Creator: ") + post.creator));
+    const dateLabel = post.dateType === "posted" ? "Posted" : post.dateType === "event" ? "Event date" : "Documented";
+    info.appendChild(element("p", "", "📅 " + dateLabel + ": " + formatDate(post.date)));
+    if (post.dateType !== "posted") info.appendChild(element("p", "source-note", "Original post date not yet confirmed."));
+    if (post.verification === "reference") info.appendChild(element("p","source-note","Original link identified from a published reference; live post not independently checked."));
+    const link = element("a", "video-link", "Open original " + label + " post ↗");
+    link.href = safeURL(post.url);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    info.appendChild(link);
+    const source = safeURL(post.sourceURL);
+    if (source) {
+        const sourceLink = element("a","video-link source-link","View reference ↗");
+        sourceLink.href = source;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener noreferrer";
+        info.appendChild(sourceLink);
+    }
+    card.append(thumbnail, info);
+    return card;
+}
+
 searchInput.addEventListener("input", displayVideos);
 monthFilter.addEventListener("change", displayVideos);
 categoryFilter.addEventListener("change", displayVideos);
@@ -1031,4 +1147,5 @@ createYearButtons();
 updateCategories();
 displayVideos();
 loadVideos();
+loadSocialPosts();
 
