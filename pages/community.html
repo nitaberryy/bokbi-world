@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Share your favourite GeminiFourth and Look Khunnoo memories, fan creations, and letters with the BOKBII WORLD community.">
+<meta name="description" content="Leave a letter on the BOKBII WORLD Wall of Love or share your favourite GeminiFourth and Look Khunnoo memories and fan creations.">
 <title>BokBii Community ♡ | BOKBII WORLD</title>
 <link rel="stylesheet" href="../css/style.css">
 <style>
@@ -37,29 +37,56 @@
 .contribution-card .symbol { font-size: 32px; line-height: 1.2; display: block; margin-bottom: 12px; }
 .contribution-card h3 { font: 600 22px/1.2 'Fredoka', sans-serif; margin-bottom: 8px; overflow-wrap: anywhere; }
 .contribution-card p { font-size: 14px; line-height: 1.65; font-weight: 700; }
+/* A scrapbook of approved letters, in the same palette as our homepage. */
 .wall {
-    background: rgba(255,255,255,.55); border: 4px solid white; border-radius: 30px;
-    padding: 28px 25px; box-shadow: var(--card-shadow); margin-bottom: 28px;
+    background: rgba(255,255,255,.65); border: 4px solid white; border-radius: 30px;
+    padding: 32px 25px; box-shadow: var(--card-shadow); margin-bottom: 38px;
 }
-.wall .community-title { margin-bottom: 9px; }
-.wall-intro { text-align: center; line-height: 1.6; font-weight: 700; font-size: 15px; margin-bottom: 22px; }
+#wall-of-love { scroll-margin-top: 155px; }
+.wall .community-title { margin-bottom: 8px; font-size: clamp(32px, 4vw, 44px); }
+.wall-intro { text-align: center; line-height: 1.55; font-weight: 700; font-size: 15px; margin: 0 auto 20px; max-width: 650px; }
+.wall-subtitle { font: 600 clamp(23px,3vw,29px)/1.3 'Caveat', cursive; text-align: center; margin-bottom: 12px; }
+.wall-controls { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.wall-filter { border: 2px solid white; background: #fffdf8; box-shadow: var(--card-shadow); color: var(--brown); min-height: 44px; padding: 10px 16px; }
+.wall-filter[data-recipient="gemini"] { background: var(--peach-card); }
+.wall-filter[data-recipient="fourth"] { background: var(--blue-card); }
+.wall-filter[data-recipient="geminifourth"] { background: var(--yellow-card); }
+.wall-filter[data-recipient="look-khunnoo"] { background: var(--pink-card); }
+.wall-filter[data-recipient="family"] { background: #eee8fa; }
+.wall-filter[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #a9532a, 0 3px 0 #b4866c38; }
+.wall-action { text-align: center; margin: 24px 0 2px; }
 .message-grid {
-    display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,250px),1fr));
-    align-items: stretch; gap: 18px;
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); align-items: start; gap: 20px;
 }
 .message-card {
-    padding: 20px; border-radius: 20px; background: var(--peach-card);
-    border: 3px solid white; box-shadow: var(--card-shadow); min-width: 0;
+    position: relative; display: flex; flex-direction: column; min-width: 0; padding: 22px 18px;
+    border-radius: 22px; border: 3px solid white; box-shadow: var(--card-shadow);
+    background: #fff9eb;
 }
-.message-card:nth-child(4n+2) { background: var(--blue-card); }
-.message-card:nth-child(4n+3) { background: var(--yellow-card); }
-.message-card:nth-child(4n+4) { background: var(--pink-card); }
-.message-name { font: 600 20px/1.2 'Fredoka', sans-serif; margin-bottom: 9px; overflow-wrap: anywhere; }
-.message-date { font: 800 12px 'Nunito', sans-serif; opacity: .85; margin-bottom: 9px; }
-.message-text { line-height: 1.7; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.wall-empty { grid-column: 1 / -1; padding: 25px 15px; text-align: center; background: #fffdf8; border: 2px dashed var(--border); border-radius: 20px; }
-.wall-empty p { font: 600 24px 'Caveat', cursive; margin-bottom: 8px; }
-.wall-empty a { font: 900 14px 'Nunito', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+.message-card[data-recipient="gemini"] { background: var(--peach-card); }
+.message-card[data-recipient="fourth"] { background: var(--blue-card); }
+.message-card[data-recipient="geminifourth"] { background: var(--yellow-card); }
+.message-card[data-recipient="look-khunnoo"] { background: var(--pink-card); }
+.message-card[data-recipient="family"] { background: #eee8fa; }
+.message-card.founder-letter { grid-column: span 2; background: var(--gradient); border-color: white; }
+.letter-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.letter-address { font: 600 21px/1.2 'Fredoka', sans-serif; min-width: 0; overflow-wrap: anywhere; }
+.letter-stamp { display: inline-grid; place-items: center; flex-shrink: 0; width: 36px; height: 40px; background: #fff9efbb; border: 1px dashed #bca28c; border-radius: 5px; font-size: 18px; transform: rotate(5deg); }
+.founder-note { background: #fffdf8c9; border: 1px solid #e8c6aa; align-self: flex-start; border-radius: 20px; font-size: 12px; font-weight: 900; padding: 5px 10px; margin-bottom: 12px; }
+.message-text { line-height: 1.75; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.letter-signoff { margin-top: 21px; padding-top: 12px; border-top: 1px dashed #bca28c; min-width: 0; }
+.message-name { font: 700 23px/1.25 'Caveat', cursive; overflow-wrap: anywhere; }
+.message-date, .message-country { font: 800 12px/1.5 'Nunito', sans-serif; color: #795548; margin-top: 4px; overflow-wrap: anywhere; }
+.wall-empty { grid-column: 1 / -1; width: 100%; padding: 30px 16px; text-align: center; background: #fffdf8; border: 2px dashed var(--border); border-radius: 20px; }
+.wall-empty p { font: 600 26px/1.3 'Caveat', cursive; margin-bottom: 8px; }
+.wall-empty small { display: block; font-size: 14px; line-height: 1.5; max-width: 440px; margin: 0 auto; }
+.wall-empty button { margin-top: 12px; }
+@media (max-width: 1050px) {
+    .message-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 820px) {
+    .message-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
 .community-note {
     background: var(--gradient); border: 4px solid white; border-radius: 27px; padding: 24px;
     display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 20px; align-items: center;
@@ -80,6 +107,10 @@
     .contribution-card p { font-size: 13px; }
     .wall { padding: 20px 13px; border-radius: 24px; }
     .message-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .message-card.founder-letter { grid-column: auto; }
+    .wall-controls { gap: 7px; }
+    .wall-filter { font-size: 13px; padding: 9px 12px; }
+    .message-card { padding: 20px 17px; }
     .community-note { padding: 18px 14px; grid-template-columns: 1fr; text-align: center; }
     .community-note img { margin: 0 auto; }
     .community-note ul { text-align: left; }
@@ -107,13 +138,34 @@
 </section>
 
 <main class="community-content">
+    <section class="wall" id="wall-of-love" aria-labelledby="wall-title">
+        <h2 class="community-title" id="wall-title">♡ Wall of Love ♡</h2>
+        <p class="wall-subtitle">From BokBii, with love.</p>
+        <p class="wall-intro">Letters to Gemini, Fourth and Look Khunnoo, shared in every language and published with permission after review by Nita.</p>
+        <div class="wall-controls" role="group" aria-label="Filter letters by recipient">
+            <button type="button" class="wall-filter" data-recipient="all" aria-pressed="true">All letters ♡</button>
+            <button type="button" class="wall-filter" data-recipient="gemini" aria-pressed="false">🧡 Gemini</button>
+            <button type="button" class="wall-filter" data-recipient="fourth" aria-pressed="false">🩵 Fourth</button>
+            <button type="button" class="wall-filter" data-recipient="geminifourth" aria-pressed="false">💛 GeminiFourth</button>
+            <button type="button" class="wall-filter" data-recipient="look-khunnoo" aria-pressed="false">🩷 Look Khunnoo</button>
+            <button type="button" class="wall-filter" data-recipient="family" aria-pressed="false">💌 All three</button>
+        </div>
+        <div id="messageGrid" class="message-grid" aria-live="polite">
+            <div class="wall-empty"><p>Loading our letters… ♡</p></div>
+        </div>
+        <noscript><p class="wall-intro">Enable JavaScript to see approved letters. You can still leave a letter using the link below.</p></noscript>
+        <div class="wall-action">
+            <a class="contribute-button" href="https://forms.gle/gNFM3ws29os235HH8" target="_blank" rel="noopener noreferrer">💌 Leave a letter</a>
+        </div>
+    </section>
+
     <section aria-labelledby="contribute-title">
         <h2 class="community-title" id="contribute-title">What would you like to share? ♡</h2>
         <div class="contribution-grid">
             <article class="contribution-card">
                 <span class="symbol" aria-hidden="true">💌</span>
-                <h3>Letters to GemFot</h3>
-                <p>Leave a message for Gemini, Fourth or Look Khunnoo.</p>
+                <h3><a href="#wall-of-love">Wall of Love ♡</a></h3>
+                <p>Find our letters and leave a message of your own.</p>
             </article>
             <article class="contribution-card">
                 <span class="symbol" aria-hidden="true">📮</span>
@@ -133,21 +185,12 @@
         </div>
     </section>
 
-    <section class="wall" aria-labelledby="wall-title">
-        <h2 class="community-title" id="wall-title">Letters from BokBii ♡</h2>
-        <p class="wall-intro">A little collection of fan messages shared with permission, after review by Nita.</p>
-        <div id="messageGrid" class="message-grid" aria-live="polite">
-            <div class="wall-empty"><p>Loading our letters… ♡</p></div>
-        </div>
-        <noscript><p class="wall-intro">Enable JavaScript to see approved letters. You can still use the contribution link above.</p></noscript>
-    </section>
-
     <section class="community-note" aria-labelledby="community-note-title">
         <img src="../assets/look-khunnoo.jpg" alt="Look Khunnoo" loading="lazy">
         <div>
-            <h2 id="community-note-title">Keep our little corner kind ♡</h2>
+            <h2 id="community-note-title">Keep our small corner kind ♡</h2>
             <ul>
-                <li>Messages in every language are welcome. Please be respectful.</li>
+                <li>Messages in every language are welcome. Please be respectful. Use a nickname or stay anonymous; sharing a country is optional.</li>
                 <li>Share only public links, credit the original creator, and avoid private recordings or personal details.</li>
                 <li>Submissions go to Nita through Google Forms. They are not posted automatically; only reviewed contributions with permission may appear publicly.</li>
                 <li>To request a correction or removal, <a href="../index.html#contact">contact Nita</a>.</li>
@@ -168,56 +211,118 @@
    in this repository. */
 (function () {
     const grid = document.getElementById("messageGrid");
-    const formURL = "https://forms.gle/gNFM3ws29os235HH8";
-    function showEmpty(isError) {
-        const box = document.createElement("div");
-        box.className = "wall-empty";
-        const text = document.createElement("p");
-        text.textContent = isError
-            ? "Our letter wall is being prepared ♡"
-            : "Be the first to leave a letter ♡";
-        const link = document.createElement("a");
-        link.href = formURL;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "Leave a message for GemFot →";
-        box.append(text, link);
+    const buttons = Array.from(document.querySelectorAll(".wall-filter"));
+    const recipients = {
+        "gemini": { label: "Dear Gemini,", stamp: "🧡" },
+        "fourth": { label: "Dear Fourth,", stamp: "🩵" },
+        "geminifourth": { label: "Dear GeminiFourth,", stamp: "💛" },
+        "look-khunnoo": { label: "Dear Look Khunnoo,", stamp: "🩷" },
+        "family": { label: "Dear Gemini, Fourth & Look Khunnoo,", stamp: "💌" },
+        "general": { label: "With love,", stamp: "♡" }
+    };
+    let messages = [];
+    let selected = "all";
+    let loaded = false;
+    let failed = false;
+
+    function recipientOf(item) {
+        return typeof item.recipient === "string" &&
+            Object.prototype.hasOwnProperty.call(recipients, item.recipient)
+            ? item.recipient : "general";
+    }
+    function element(tag, className, value) {
+        const node = document.createElement(tag);
+        node.className = className;
+        node.textContent = value;
+        return node;
+    }
+    function showEmpty(title, description) {
+        const box = element("div", "wall-empty", "");
+        box.append(element("p", "", title), element("small", "", description));
+        if (selected !== "all" && loaded && !failed) {
+            const reset = element("button", "", "See all letters");
+            reset.type = "button";
+            reset.addEventListener("click", () => selectRecipient("all"));
+            box.append(reset);
+        }
         grid.replaceChildren(box);
     }
     function makeCard(item) {
-        const card = document.createElement("article");
-        card.className = "message-card";
-        const name = document.createElement("h3");
-        name.className = "message-name";
-        name.textContent = typeof item.name === "string" && item.name.trim()
-            ? item.name.trim() : "Anonymous BokBii";
-        const message = document.createElement("p");
-        message.className = "message-text";
-        message.textContent = item.message;
-        card.appendChild(name);
-        if (typeof item.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
-            const date = document.createElement("p");
-            date.className = "message-date";
-            date.textContent = item.date;
-            card.appendChild(date);
+        const key = recipientOf(item);
+        const info = recipients[key];
+        const card = element("article", "message-card", "");
+        card.dataset.recipient = key;
+        if (item.founder === true) {
+            card.classList.add("founder-letter");
+            card.append(element("span", "founder-note", "♡ A letter from our founder"));
         }
-        card.appendChild(message);
+        const top = element("div", "letter-top", "");
+        const stamp = element("span", "letter-stamp", info.stamp);
+        stamp.setAttribute("aria-hidden", "true");
+        top.append(element("h3", "letter-address", info.label), stamp);
+        const message = element("p", "message-text", item.message);
+        message.dir = "auto";
+        const signoff = element("div", "letter-signoff", "");
+        const name = typeof item.name === "string" && item.name.trim()
+            ? item.name.trim() : "Anonymous BokBii";
+        const signature = element("p", "message-name", name + " ♡");
+        signature.dir = "auto";
+        signoff.append(signature);
+        if (typeof item.country === "string" && item.country.trim()) {
+            const country = element("p", "message-country", item.country.trim());
+            country.dir = "auto";
+            signoff.append(country);
+        }
+        if (typeof item.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
+            const date = element("time", "message-date", item.date);
+            date.dateTime = item.date;
+            signoff.append(date);
+        }
+        card.append(top, message, signoff);
         return card;
     }
+    function render() {
+        if (!loaded) {
+            showEmpty("Loading our letters… ♡", "Just a moment.");
+            return;
+        }
+        if (failed) {
+            showEmpty("Our letter wall is being prepared ♡", "You can still leave a letter using the button below.");
+            return;
+        }
+        const filtered = messages.filter(item => selected === "all" || recipientOf(item) === selected);
+        if (!filtered.length) {
+            showEmpty(
+                selected === "all" ? "Our Wall of Love is waiting for its first letter ♡" : "No letters here yet ♡",
+                "Leave a letter in your own words. Nita will review it before it can appear here."
+            );
+            return;
+        }
+        grid.replaceChildren(...filtered.map(makeCard));
+    }
+    function selectRecipient(value) {
+        selected = value;
+        buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.recipient === selected)));
+        render();
+    }
+    buttons.forEach(button => button.addEventListener("click", () => selectRecipient(button.dataset.recipient)));
     fetch("../data/community.json", {cache:"no-store"})
         .then(response => {
             if (!response.ok) throw new Error("Unable to load messages");
             return response.json();
         })
         .then(data => {
-            const messages = Array.isArray(data.messages) ? data.messages.filter(
+            messages = data && Array.isArray(data.messages) ? data.messages.filter(
                 item => item && item.approved === true &&
                     typeof item.message === "string" && item.message.trim()
             ) : [];
-            if (!messages.length) { showEmpty(false); return; }
-            grid.replaceChildren(...messages.map(makeCard));
+            // Only the curator may designate a founder letter. Never import
+            // unreviewed form responses or private personal information.
+            messages.sort((a, b) => Number(b.founder === true) - Number(a.founder === true));
+            loaded = true;
+            render();
         })
-        .catch(() => showEmpty(true));
+        .catch(() => { loaded = true; failed = true; render(); });
 })();
 </script>
 </body>
