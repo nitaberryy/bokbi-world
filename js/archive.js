@@ -1,7 +1,3 @@
-/* ==================================
-   BOKBI WORLD — VIDEO ARCHIVE
-================================== */
-
 const archiveContainer = document.getElementById("videoGrid");
 const yearContainer = document.getElementById("yearFilters");
 const searchInput = document.getElementById("archiveSearch");
@@ -12,136 +8,200 @@ const artistFilter = document.getElementById("artistFilter");
 let videos = [];
 let selectedYear = "all";
 
-const availableYears = [
-    2019, 2020, 2021, 2022,
-    2023, 2024, 2025, 2026
-];
-
-const months = [
-    "January", "February", "March",
-    "April", "May", "June",
-    "July", "August", "September",
-    "October", "November", "December"
-];
-
-function getYouTubeID(url) {
+function safeURL(value) {
     try {
-        const parsed = new URL(url);
+        const url = new URL(value);
+        const allowed = [
+            "youtube.com",
+            "www.youtube.com",
+            "m.youtube.com",
+            "youtu.be",
+            "www.youtube-nocookie.com",
+            "x.com",
+            "www.x.com",
+            "twitter.com",
+            "www.twitter.com",
+            "altv.thaipbs.or.th",
+            "www.altv.tv"
+        ];
 
-        if (parsed.hostname.includes("youtu.be")) {
-            return parsed.pathname.slice(1);
-        }
-
-        if (parsed.hostname.includes("youtube.com")) {
-            if (parsed.pathname === "/watch") {
-                return parsed.searchParams.get("v");
-            }
-
-            const match = parsed.pathname.match(
-                /\/(embed|shorts)\/([^/?]+)/
-            );
-
-            return match ? match[2] : null;
-        }
+        return url.protocol === "https:" &&
+            allowed.includes(url.hostname)
+            ? url.href : "";
     } catch {
-        return null;
+        return "";
     }
-
-    return null;
 }
 
-/* LOAD VIDEO DATABASE */
+function getYouTubeID(value) {
+    try {
+        const url = new URL(value);
+        let id = "";
+
+        if (url.hostname === "youtu.be") {
+            id = url.pathname.split("/")[1];
+        } else if ([
+            "youtube.com",
+            "www.youtube.com",
+            "m.youtube.com",
+            "www.youtube-nocookie.com"
+        ].includes(url.hostname)) {
+            id = url.searchParams.get("v") ||
+                url.pathname.match(
+                    /^\/(?:embed|shorts|live)\/([^/]+)/
+                )?.[1];
+        }
+
+        return /^[A-Za-z0-9_-]{11}$/.test(id || "")
+            ? id : "";
+    } catch {
+        return "";
+    }
+}
+
+function formatDate(value) {
+    if (!value) return "";
+
+    const date = new Date(value + "T00:00:00Z");
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    return date.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC"
+    });
+}
+
+function element(tag, className, content) {
+    const item = document.createElement(tag);
+
+    if (className) item.className = className;
+    if (content) item.textContent = content;
+
+    return item;
+}
 
 async function loadVideos() {
     try {
-        const response = await fetch("../data/videos.json");
+        const response = await fetch(
+            "../data/videos.json",
+            { cache: "no-store" }
+        );
 
         if (!response.ok) {
-            throw new Error("Unable to load archive database.");
+            throw new Error("Archive unavailable");
         }
 
         const data = await response.json();
 
         videos = Array.isArray(data.videos)
-            ? data.videos
-            : [];
+            ? data.videos : [];
 
         createYearButtons();
+        updateCategories();
         displayVideos();
 
     } catch (error) {
-        console.error(error);
-
-        archiveContainer.innerHTML = `
-            <div class="empty-state">
-                <h3>Something went wrong ♡</h3>
-                <p>We couldn't load the archive. Please try again later.</p>
-            </div>
-        `;
+        archiveContainer.replaceChildren(
+            element(
+                "div",
+                "empty-state",
+                "We couldn't load our memories. Please try again later ♡"
+            )
+        );
     }
 }
 
-/* YEAR BUTTONS */
-
 function createYearButtons() {
+    yearContainer.replaceChildren();
 
-    yearContainer.innerHTML = `
-        <button class="year-button active"
-            data-year="all">
-            All Years
-        </button>
-    `;
+    const years = videos
+        .map(video => Number(video.date?.slice(0, 4)))
+        .filter(year =>
+            Number.isInteger(year) &&
+            year >= 1900 &&
+            year <= 2100
+        );
+
+    const firstYear = Math.min(2018, ...years);
+
+    const lastYear = Math.max(
+        new Date().getFullYear(),
+        ...years
+    );
+
+    const availableYears = ["all"];
+
+    for (let year = firstYear; year <= lastYear; year++) {
+        availableYears.push(String(year));
+    }
 
     availableYears.forEach(year => {
+        const button = element(
+            "button",
+            "year-button",
+            year === "all" ? "All Years" : year
+        );
 
-        const button = document.createElement("button");
+        button.type = "button";
 
-        button.className = "year-button";
-        button.dataset.year = year;
-        button.textContent = year;
-
-        yearContainer.appendChild(button);
-
-    });
-
-    yearContainer.querySelectorAll("button").forEach(button => {
+        if (year === selectedYear) {
+            button.classList.add("active");
+        }
 
         button.addEventListener("click", () => {
+            selectedYear = year;
 
             yearContainer.querySelectorAll("button")
-                .forEach(btn => btn.classList.remove("active"));
+                .forEach(btn =>
+                    btn.classList.remove("active")
+                );
 
             button.classList.add("active");
-
-            selectedYear = button.dataset.year;
-
             displayVideos();
-
         });
 
+        yearContainer.appendChild(button);
     });
 }
 
-/* DISPLAY VIDEOS */
+function updateCategories() {
+    const existing = new Set(
+        Array.from(categoryFilter.options)
+            .map(option => option.value)
+    );
+
+    const categories = new Set(
+        videos.map(video => video.category).filter(Boolean)
+    );
+
+    categories.forEach(category => {
+        if (!existing.has(category)) {
+            const option = element("option", "", category);
+            option.value = category;
+            categoryFilter.appendChild(option);
+        }
+    });
+}
 
 function displayVideos() {
-
-    const search = searchInput.value.toLowerCase();
+    const search = searchInput.value.toLowerCase().trim();
     const month = monthFilter.value;
     const category = categoryFilter.value;
     const artist = artistFilter.value;
 
     const filteredVideos = videos.filter(video => {
-
-        const date = new Date(video.date + "T00:00:00");
+        const date = new Date(video.date + "T00:00:00Z");
 
         const matchesYear =
             selectedYear === "all" ||
-            date.getFullYear() === Number(selectedYear);
+            date.getUTCFullYear() === Number(selectedYear);
 
         const matchesMonth =
             month === "all" ||
-            date.getMonth() === Number(month);
+            date.getUTCMonth() === Number(month);
 
         const matchesCategory =
             category === "all" ||
@@ -153,15 +213,13 @@ function displayVideos() {
 
         const matchesSearch = [
             video.title,
+            video.originalTitle,
             video.description,
             video.category,
             video.artist,
             video.creator,
-            ...(video.tags || [])
-        ]
-        .join(" ")
-        .toLowerCase()
-        .includes(search);
+            ...(Array.isArray(video.tags) ? video.tags : [])
+        ].join(" ").toLowerCase().includes(search);
 
         return matchesYear &&
             matchesMonth &&
@@ -171,129 +229,135 @@ function displayVideos() {
     });
 
     filteredVideos.sort((a, b) =>
-        new Date(b.date) - new Date(a.date)
+        String(a.date).localeCompare(String(b.date))
     );
 
-    archiveContainer.innerHTML = "";
+    archiveContainer.replaceChildren();
 
-    if (filteredVideos.length === 0) {
-
-        archiveContainer.innerHTML = `
-            <div class="empty-state">
-                <h3>No memories found ♡</h3>
-                <p>
-                    We haven't added videos matching
-                    your search yet.
-                    <br>
-                    Check back soon!
-                </p>
-            </div>
-        `;
+    if (!filteredVideos.length) {
+        archiveContainer.appendChild(
+            element(
+                "div",
+                "empty-state",
+                "No memories found ♡ Check back soon!"
+            )
+        );
 
         return;
     }
 
     filteredVideos.forEach(video => {
+        const card = element("article", "video-card");
+        const thumbnail = element("div", "video-thumbnail");
 
-        const card = document.createElement("article");
+        const youtubeID = getYouTubeID(video.url);
 
-        card.className = "video-card";
+        let imageURL = youtubeID
+            ? `https://img.youtube.com/vi/${youtubeID}/hqdefault.jpg`
+            : "";
 
-        const youtubeID = video.platform === "YouTube"
-            ? getYouTubeID(video.url)
-            : null;
+        if (video.thumbnail) {
+            try {
+                const image = new URL(video.thumbnail);
 
-        const thumbnail = video.thumbnail ||
-            (youtubeID
-                ? `https://img.youtube.com/vi/${youtubeID}/hqdefault.jpg`
-                : "");
-
-        const image = thumbnail
-            ? `<img src="${thumbnail}" alt="${video.title}"
-                 loading="lazy">`
-            : `<span>♡ BOKBI WORLD</span>`;
-
-        const formattedDate = new Date(
-            video.date + "T00:00:00"
-        ).toLocaleDateString("en-GB", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
-
-        card.innerHTML = `
-            <div class="video-thumbnail">
-                ${image}
-            </div>
-
-            <div class="video-info">
-
-                <small>
-                    ${(video.category || "OTHER").toUpperCase()}
-                    ·
-                    ${(video.artist || "GeminiFourth")}
-                </small>
-
-                <h3>${escapeHTML(video.title)}</h3>
-
-                <p>${escapeHTML(video.description || "")}</p>
-
-                <p>📅 ${formattedDate}</p>
-
-                <a class="video-link"
-                   href="${safeURL(video.url)}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Watch original video ↗
-                </a>
-
-            </div>
-        `;
-
-        archiveContainer.appendChild(card);
-
-    });
-
-}
-
-/* BASIC OUTPUT PROTECTION */
-
-function escapeHTML(value = "") {
-    return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[character]);
-}
-
-function safeURL(value = "") {
-    try {
-        const url = new URL(value);
-
-        if (url.protocol === "https:" &&
-            ["youtube.com", "www.youtube.com",
-             "youtu.be", "www.youtube-nocookie.com",
-             "x.com", "www.x.com",
-             "twitter.com", "www.twitter.com"]
-                .includes(url.hostname)) {
-            return url.href;
+                if (image.protocol === "https:") {
+                    imageURL = image.href;
+                }
+            } catch {}
         }
-    } catch {
-        return "#";
-    }
 
-    return "#";
+        if (imageURL) {
+            const img = element("img");
+
+            img.src = imageURL;
+            img.alt = video.title;
+            img.loading = "lazy";
+
+            img.addEventListener("error", () => {
+                thumbnail.replaceChildren(
+                    element("span", "", "♡ BOKBII WORLD")
+                );
+            });
+
+            thumbnail.appendChild(img);
+        } else {
+            thumbnail.appendChild(
+                element("span", "", "♡ BOKBII WORLD")
+            );
+        }
+
+        const info = element("div", "video-info");
+
+        info.appendChild(
+            element(
+                "small",
+                "",
+                `${video.category || "Other"} · ${video.artist || ""}`
+            )
+        );
+
+        info.appendChild(
+            element("h3", "", video.title)
+        );
+
+        info.appendChild(
+            element("p", "", video.description || "")
+        );
+
+        if (video.creator) {
+            info.appendChild(
+                element(
+                    "p",
+                    "",
+                    `${video.official ? "Official source: " : "Source: "}${video.creator}`
+                )
+            );
+        }
+
+        if (video.date) {
+            info.appendChild(
+                element(
+                    "p",
+                    "",
+                    `📅 ${video.dateType === "broadcast" ? "Aired" : "Uploaded"}: ${formatDate(video.date)}`
+                )
+            );
+        }
+
+        if (video.eventDate && video.eventDate !== video.date) {
+            info.appendChild(
+                element(
+                    "p",
+                    "",
+                    `Event date: ${formatDate(video.eventDate)}`
+                )
+            );
+        }
+
+        const url = safeURL(video.url);
+
+        if (url) {
+            const link = element(
+                "a",
+                "video-link",
+                "Watch original video ↗"
+            );
+
+            link.href = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            info.appendChild(link);
+        }
+
+        card.append(thumbnail, info);
+        archiveContainer.appendChild(card);
+    });
 }
-
-/* FILTER EVENTS */
 
 searchInput.addEventListener("input", displayVideos);
 monthFilter.addEventListener("change", displayVideos);
 categoryFilter.addEventListener("change", displayVideos);
 artistFilter.addEventListener("change", displayVideos);
-
-/* START ARCHIVE */
 
 loadVideos();
