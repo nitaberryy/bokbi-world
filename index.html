@@ -3,11 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>BOKBII WORLD ♡</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
     --orange: #ffad78;
@@ -17,31 +14,26 @@
     --pink: #f8dce5;
     --brown: #76503d;
 }
-
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
-
 html {
     scroll-behavior: smooth;
 }
-
 body {
     background: var(--cream);
     color: var(--brown);
     font-family: 'Nunito', sans-serif;
     overflow-x: hidden;
 }
-
 a {
     color: inherit;
     text-decoration: none;
 }
 
 /* NAVIGATION */
-
 header {
     min-height: 76px;
     padding: 12px 7%;
@@ -54,39 +46,33 @@ header {
     top: 0;
     z-index: 10;
 }
-
 .logo {
     font-family: 'Fredoka', sans-serif;
     font-size: 30px;
     font-weight: 700;
 }
-
 .logo span,
 h1 span,
 .section h2 span {
     color: #f58c53;
 }
-
 nav {
     display: flex;
     gap: 20px;
     align-items: center;
 }
-
 nav a {
     font-weight: 900;
     font-size: 14px;
     padding: 10px 19px;
     border-radius: 30px;
 }
-
 nav a:hover,
 nav a.active {
     background: #ffe0cb;
 }
 
 /* HERO SECTION */
-
 .hero {
     max-width: 1350px;
     margin: 50px auto 35px;
@@ -98,7 +84,6 @@ nav a.active {
 }
 
 /* POLAROID PHOTOS */
-
 .polaroid {
     background: white;
     padding: 12px 12px 35px;
@@ -108,11 +93,9 @@ nav a.active {
     transform: rotate(-5deg);
     overflow: hidden;
 }
-
 .polaroid.right {
     transform: rotate(5deg);
 }
-
 .polaroid img {
     width: 100%;
     height: 250px;
@@ -121,25 +104,19 @@ nav a.active {
     border-radius: 8px;
     display: block;
 }
-
 .polaroid p {
     font-family: 'Caveat', cursive;
     font-size: 25px;
     margin-top: 12px;
 }
-
-/* HERO PHOTO POSITIONING */
-
 .hero .polaroid:first-child img {
     object-position: center 12%;
 }
-
 .hero .polaroid.right img {
     object-position: center;
 }
 
 /* WELCOME SECTION */
-
 .welcome {
     text-align: center;
     padding: 45px 25px;
@@ -148,21 +125,18 @@ nav a.active {
     border: 5px solid white;
     box-shadow: 0 10px 25px #d7bca540;
 }
-
 .eyebrow {
     font-weight: 900;
     letter-spacing: 2px;
     font-size: 13px;
     margin-bottom: 15px;
 }
-
 h1 {
     font-family: 'Fredoka', sans-serif;
     font-size: clamp(40px, 5vw, 65px);
     line-height: 1.05;
     margin-bottom: 18px;
 }
-
 .welcome-text {
     font-size: 16px;
     font-weight: 700;
@@ -170,13 +144,11 @@ h1 {
     max-width: 480px;
     margin: auto;
 }
-
 .handwritten {
     font-family: 'Caveat', cursive;
     font-size: 25px;
     margin: 18px 0;
 }
-
 .main-button {
     display: inline-block;
     background: #f58c53;
@@ -188,20 +160,17 @@ h1 {
     margin-top: 8px;
     transition: .2s;
 }
-
 .main-button:hover {
     transform: translateY(-3px);
 }
 
 /* DISCOVERY SECTION */
-
 .section {
     max-width: 1250px;
     padding: 30px 25px 65px;
     margin: auto;
     text-align: center;
 }
-
 .section-label {
     display: inline-block;
     background: #fff0d8;
@@ -212,19 +181,16 @@ h1 {
     font-size: 13px;
     margin-bottom: 15px;
 }
-
 .section h2 {
     font-family: 'Fredoka', sans-serif;
     font-size: 42px;
     margin-bottom: 35px;
 }
-
 .cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
-
 .card {
     padding: 18px;
     border: 4px solid white;
@@ -233,11 +199,9 @@ h1 {
     transition: .25s;
     overflow: hidden;
 }
-
 .card:hover {
     transform: translateY(-8px) rotate(-1deg);
 }
-
 .card img {
     width: 100%;
     height: 190px;
@@ -246,35 +210,23 @@ h1 {
     border-radius: 20px;
     display: block;
 }
-
-/* INDIVIDUAL DISCOVERY PHOTO POSITIONING */
-
-/* Gemini */
 .gemini-card img {
     object-position: center 12%;
 }
-
-/* Fourth */
 .fourth-card img {
     object-position: center 12%;
 }
-
-/* GeminiFourth */
 .pair-card img {
     object-position: center 12%;
 }
-
-/* Look Khunnoo */
 .kh-card img {
     object-position: center;
 }
-
 .card h3 {
     font-family: 'Fredoka', sans-serif;
     font-size: 24px;
     margin: 13px 0 5px;
 }
-
 .card p {
     font-size: 12px;
     font-weight: 900;
@@ -282,25 +234,20 @@ h1 {
     padding: 8px;
     border-radius: 20px;
 }
-
 .gemini-card {
     background: #ffe0ce;
 }
-
 .fourth-card {
     background: #dceffa;
 }
-
 .pair-card {
     background: #fff0c6;
 }
-
 .kh-card {
     background: #fff0b5;
 }
 
 /* MEMORY LANE */
-
 .memory {
     max-width: 1100px;
     margin: 0 auto 65px;
@@ -311,20 +258,17 @@ h1 {
     border-radius: 35px;
     box-shadow: 0 8px 20px #a98b7230;
 }
-
 .memory h2 {
     font-family: 'Fredoka', sans-serif;
     font-size: 35px;
     margin-bottom: 12px;
 }
-
 .memory p {
     font-weight: 700;
     margin-bottom: 18px;
 }
 
 /* FOOTER */
-
 footer {
     text-align: center;
     padding: 30px;
@@ -334,224 +278,174 @@ footer {
 }
 
 /* TABLET */
-
 @media(max-width: 850px) {
-
     header {
         flex-direction: column;
         gap: 12px;
     }
-
     nav {
         gap: 5px;
         flex-wrap: wrap;
         justify-content: center;
     }
-
     nav a {
         font-size: 12px;
         padding: 8px 12px;
     }
-
     .hero {
         grid-template-columns: 1fr 1fr;
         padding: 20px;
     }
-
     .welcome {
         grid-column: 1 / -1;
         grid-row: 1;
     }
-
     .polaroid img {
         height: 200px;
     }
-
     .cards {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 /* MOBILE */
-
 @media(max-width: 480px) {
-
     .hero {
         gap: 12px;
     }
-
     .polaroid {
         padding: 8px 8px 25px;
     }
-
     .polaroid img {
         height: 150px;
     }
-
     .polaroid p {
         font-size: 20px;
     }
-
     .welcome {
         padding: 35px 15px;
     }
-
     .welcome-text {
         font-size: 14px;
     }
-
     .section h2 {
         font-size: 32px;
     }
-
     .cards {
         gap: 12px;
     }
-
     .card {
         padding: 10px;
     }
-
     .card img {
         height: 145px;
     }
-
     .card h3 {
         font-size: 19px;
     }
-
     .memory {
         margin: 0 15px 40px;
     }
-
     .memory h2 {
         font-size: 27px;
     }
 }
 </style>
 </head>
-
 <body>
 
 <header>
-
     <a href="index.html" class="logo">
         BOKBII <span>WORLD ♡</span>
     </a>
-
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="index.html" class="active">HOME</a>
-        <a href="pages/archive.html">EXPLORE</a>
         <a href="pages/archive.html">ARCHIVE</a>
+        <a href="pages/series.html">SERIES CORNER</a>
         <a href="#about">ABOUT</a>
     </nav>
-
 </header>
 
 <main>
 
     <!-- HERO SECTION -->
-
     <section class="hero">
-
         <div class="polaroid">
             <img src="assets/geminifourth.jpg" alt="GeminiFourth">
             <p>BokBii ♡</p>
         </div>
 
         <div class="welcome">
-
             <p class="eyebrow">
                 A SMALL GEMINIFOURTH WORLD ♡
             </p>
-
             <h1>
                 Welcome to<br>
                 BOKBII <span>WORLD!</span>
             </h1>
-
             <p class="welcome-text">
                 A small corner of the internet dedicated to
                 Gemini Norawit, Fourth Nattawat, and their son,
                 Look Khunnoo and their beautiful journey together.
             </p>
-
             <p class="handwritten">
                 made with love, for who loves GemFot ♡
             </p>
-
             <a href="pages/archive.html" class="main-button">
                 Explore our memories →
             </a>
-
         </div>
 
         <div class="polaroid right">
             <img src="assets/look-khunnoo.jpg" alt="Look Khunnoo">
             <p>Look Khunnoo ♡</p>
         </div>
-
     </section>
 
     <!-- DISCOVERY CARDS -->
-
     <section class="section" id="about">
-
         <div class="section-label">
             ♡ DISCOVER OUR SMALL UNIVERSE ♡
         </div>
-
         <h2>
             Explore <span>BOKBII WORLD</span>
         </h2>
-
         <div class="cards">
-
             <a href="pages/archive.html" class="card gemini-card">
                 <img src="assets/gemini.jpg" alt="Gemini">
                 <h3>Gemini Norawit ♡</h3>
                 <p>SOLO EVENTS</p>
             </a>
-
             <a href="pages/archive.html" class="card fourth-card">
                 <img src="assets/fourth.jpg" alt="Fourth">
                 <h3>Fourth Nattawat ♡</h3>
                 <p>SOLO EVENTS</p>
             </a>
-
             <a href="pages/archive.html" class="card pair-card">
                 <img src="assets/geminifourth.jpg" alt="GeminiFourth">
                 <h3>GeminiFourth ♡</h3>
                 <p>COUPLE EVENTS</p>
             </a>
-
             <a href="pages/archive.html" class="card kh-card">
                 <img src="assets/look-khunnoo.jpg" alt="Look Khunnoo">
                 <h3>Look Khunnoo ♡</h3>
                 <p>FAMILY/ ONLY SON EVENTS</p>
             </a>
-
         </div>
-
     </section>
 
     <!-- MEMORY LANE -->
-
     <section class="memory">
-
         <h2>
             ♡ Let's take a walk down memory lane ♡
         </h2>
-
         <p>
             Every performance, every series, every little moment.
             Let's keep their memories alive, together.
         </p>
-
         <a href="pages/archive.html" class="main-button">
             Visit the archive →
         </a>
-
     </section>
 
 </main>
@@ -561,6 +455,6 @@ footer {
     <br>
     BOKBII WORLD © 2026
 </footer>
-
 </body>
 </html>
+
