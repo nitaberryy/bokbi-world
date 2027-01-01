@@ -4,12 +4,14 @@
       "title": "แค่เพื่อนครับเพื่อน (Bad Buddy) — GeminiFourth Cameo",
       "year": 2022,
       "artist": "GeminiFourth",
-      "description": "Gemini and Fourth appear as school juniors in Episode 10, originally uploaded on 7 January 2022. This link opens the official episode part containing their cameo, not the full series. The exact scene start has not yet been verified.",
+      "description": "Gemini and Fourth appear as school juniors in Episode 10, uploaded on 7 January 2022. Their cameo runs from 2:56 to 4:28 in Part 3. Scene timestamps verified by BOKBII WORLD.",
       "poster": "https://i.ytimg.com/vi/KoAxNq7Qz-0/maxresdefault.jpg",
       "episodes": [
         {
-          "title": "EP.10 [3/4] — GeminiFourth school cameo",
-          "url": "https://www.youtube.com/watch?v=KoAxNq7Qz-0"
+          "title": "EP.10 [3/4] — GeminiFourth cameo (2:56–4:28)",
+          "url": "https://www.youtube.com/watch?v=KoAxNq7Qz-0&t=176s",
+          "start": 176,
+          "end": 268
         }
       ]
     },
