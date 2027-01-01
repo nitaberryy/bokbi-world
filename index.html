@@ -50,6 +50,7 @@ header {
     font-family: 'Fredoka', sans-serif;
     font-size: 30px;
     font-weight: 700;
+    flex-shrink: 0;
 }
 .logo span,
 h1 span,
@@ -60,12 +61,15 @@ nav {
     display: flex;
     gap: 20px;
     align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
 }
 nav a {
     font-weight: 900;
     font-size: 14px;
     padding: 10px 19px;
     border-radius: 30px;
+    white-space: nowrap;
 }
 nav a:hover,
 nav a.active {
@@ -268,6 +272,75 @@ h1 {
     margin-bottom: 18px;
 }
 
+/* CONTACT NITA */
+.contact {
+    max-width: 850px;
+    margin: 0 auto 65px;
+    padding: 32px 22px;
+    text-align: center;
+    background: #fff0df;
+    border: 4px solid white;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px #a98b7230;
+    scroll-margin-top: 160px;
+}
+.contact h2 {
+    font-family: 'Fredoka', sans-serif;
+    color: var(--brown);
+    font-size: clamp(25px, 4vw, 34px);
+    margin-bottom: 12px;
+}
+.contact p {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.7;
+    max-width: 620px;
+    margin: 0 auto 18px;
+}
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 20px;
+    border: 2px solid white;
+    border-radius: 25px;
+    color: var(--brown);
+    font-weight: 900;
+    box-shadow: 0 3px 8px #a98b7225;
+    transition: transform .2s;
+    min-height: 48px;
+}
+.social-link small {
+    font-size: 12px;
+    font-weight: 700;
+}
+.social-link.instagram { background: #f8dce5; }
+.social-link.tiktok { background: #dceffa; }
+.social-link.x { background: #fff0b5; }
+.social-link:hover { transform: translateY(-3px); }
+.social-link:focus-visible,
+nav a:focus-visible,
+.card:focus-visible {
+    outline: 3px solid #ad704d;
+    outline-offset: 3px;
+}
+@media(max-width: 480px) {
+    .contact {
+        margin: 0 15px 40px;
+        padding: 24px 15px;
+    }
+    .social-links { gap: 8px; }
+    .social-link { padding: 10px 13px; flex: 1 1 125px; }
+}
+
 /* FOOTER */
 footer {
     text-align: center;
@@ -363,6 +436,7 @@ footer {
         <a href="pages/archive.html">ARCHIVE</a>
         <a href="pages/series.html">SERIES CORNER</a>
         <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
     </nav>
 </header>
 
@@ -411,25 +485,25 @@ footer {
             Explore <span>BOKBII WORLD</span>
         </h2>
         <div class="cards">
-            <a href="pages/archive.html" class="card gemini-card">
+            <a href="pages/archive.html?artist=Gemini" class="card gemini-card">
                 <img src="assets/gemini.jpg" alt="Gemini">
                 <h3>Gemini Norawit ♡</h3>
-                <p>SOLO EVENTS</p>
+                <p>SOLO MEMORIES</p>
             </a>
-            <a href="pages/archive.html" class="card fourth-card">
+            <a href="pages/archive.html?artist=Fourth" class="card fourth-card">
                 <img src="assets/fourth.jpg" alt="Fourth">
                 <h3>Fourth Nattawat ♡</h3>
-                <p>SOLO EVENTS</p>
+                <p>SOLO MEMORIES</p>
             </a>
-            <a href="pages/archive.html" class="card pair-card">
+            <a href="pages/archive.html?artist=GeminiFourth" class="card pair-card">
                 <img src="assets/geminifourth.jpg" alt="GeminiFourth">
                 <h3>GeminiFourth ♡</h3>
-                <p>COUPLE EVENTS</p>
+                <p>SHARED MEMORIES</p>
             </a>
-            <a href="pages/archive.html" class="card kh-card">
+            <a href="pages/archive.html?artist=Look%20Khunnoo" class="card kh-card">
                 <img src="assets/look-khunnoo.jpg" alt="Look Khunnoo">
                 <h3>Look Khunnoo ♡</h3>
-                <p>FAMILY/ ONLY SON EVENTS</p>
+                <p>FAMILY &amp; SOLO MEMORIES</p>
             </a>
         </div>
     </section>
@@ -448,10 +522,43 @@ footer {
         </a>
     </section>
 
+    <!-- CONTACT THE CREATOR -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">A little note from Nita ♡</h2>
+        <p>
+            BOKBII WORLD is an unofficial fan-made archive created with love by Nita,
+            for everyone who loves GeminiFourth and Look Khunnoo.
+        </p>
+        <p>
+            Have a missing memory to share, a correction, or a request?
+            Feel free to reach out through my social profiles.
+        </p>
+        <div class="social-links">
+            <a class="social-link instagram"
+               href="https://www.instagram.com/nitaberryy/"
+               target="_blank" rel="noopener noreferrer">
+                Instagram
+                <small>@nitaberryy</small>
+            </a>
+            <a class="social-link tiktok"
+               href="https://www.tiktok.com/@nita.mov"
+               target="_blank" rel="noopener noreferrer">
+                TikTok
+                <small>@nita.mov</small>
+            </a>
+            <a class="social-link x"
+               href="https://x.com/nitaberryy"
+               target="_blank" rel="noopener noreferrer">
+                X
+                <small>@nitaberryy</small>
+            </a>
+        </div>
+    </section>
+
 </main>
 
 <footer>
-    made with love for our small universe ♡
+    made with love by Nita, for our small universe ♡
     <br>
     BOKBII WORLD © 2026
 </footer>
