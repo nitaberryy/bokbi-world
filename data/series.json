@@ -1,6 +1,205 @@
 {
-  "website": "BOKBII WORLD",
-  "description": "Gemini, Fourth and GeminiFourth Series Archive",
-  "version": 1,
-  "series": []
+  "series": [
+    {
+      "title": "แฟนผมเป็นประธานนักเรียน (My School President)",
+      "year": 2022,
+      "artist": "GeminiFourth",
+      "description": "Follow Tinn and Gun through a heartwarming story of school life, friendship, music, dreams and first love. All 12 episodes from 2022–2023, arranged in order with English subtitles.",
+      "poster": "https://i.ytimg.com/vi/5MfQ9Npm2-w/hqdefault.jpg",
+      "episodes": [
+        {
+          "title": "EP.1 [1/4]",
+          "url": "https://www.youtube.com/watch?v=XC50fpgLCqI"
+        },
+        {
+          "title": "EP.1 [2/4]",
+          "url": "https://www.youtube.com/watch?v=HaE_GztbAxo"
+        },
+        {
+          "title": "EP.1 [3/4]",
+          "url": "https://www.youtube.com/watch?v=yAOTSsQa1OY"
+        },
+        {
+          "title": "EP.1 [4/4]",
+          "url": "https://www.youtube.com/watch?v=MfHry-PEfSk"
+        },
+        {
+          "title": "EP.2 [1/4]",
+          "url": "https://www.youtube.com/watch?v=feHsqPH6ML0"
+        },
+        {
+          "title": "EP.2 [2/4]",
+          "url": "https://www.youtube.com/watch?v=xqdAiS0wKbQ"
+        },
+        {
+          "title": "EP.2 [3/4]",
+          "url": "https://www.youtube.com/watch?v=n4ysBaVsvWQ"
+        },
+        {
+          "title": "EP.2 [4/4]",
+          "url": "https://www.youtube.com/watch?v=NzWka9KjAXQ"
+        },
+        {
+          "title": "EP.3 [1/4]",
+          "url": "https://www.youtube.com/watch?v=Ala2ePVJ2mQ"
+        },
+        {
+          "title": "EP.3 [2/4]",
+          "url": "https://www.youtube.com/watch?v=585OkEL9GrE"
+        },
+        {
+          "title": "EP.3 [3/4]",
+          "url": "https://www.youtube.com/watch?v=BvsejQ3nEws"
+        },
+        {
+          "title": "EP.3 [4/4]",
+          "url": "https://www.youtube.com/watch?v=AANVAgGwaY0"
+        },
+        {
+          "title": "EP.4 [1/4]",
+          "url": "https://www.youtube.com/watch?v=nsdr5zLZde0"
+        },
+        {
+          "title": "EP.4 [2/4]",
+          "url": "https://www.youtube.com/watch?v=-YqZ-pgmmTE"
+        },
+        {
+          "title": "EP.4 [3/4]",
+          "url": "https://www.youtube.com/watch?v=e6BgXH36yvA"
+        },
+        {
+          "title": "EP.4 [4/4]",
+          "url": "https://www.youtube.com/watch?v=qVtAXhyj_ew"
+        },
+        {
+          "title": "EP.5 [1/4]",
+          "url": "https://www.youtube.com/watch?v=l4da7i_14ok"
+        },
+        {
+          "title": "EP.5 [2/4]",
+          "url": "https://www.youtube.com/watch?v=QJPsPRHTaNo"
+        },
+        {
+          "title": "EP.5 [3/4]",
+          "url": "https://www.youtube.com/watch?v=gBCwcfDD2d8"
+        },
+        {
+          "title": "EP.5 [4/4]",
+          "url": "https://www.youtube.com/watch?v=GK3y_8E_Lb4"
+        },
+        {
+          "title": "EP.6 [1/4]",
+          "url": "https://www.youtube.com/watch?v=vRGLAIdTics"
+        },
+        {
+          "title": "EP.6 [2/4]",
+          "url": "https://www.youtube.com/watch?v=04k2HkmgZpQ"
+        },
+        {
+          "title": "EP.6 [3/4]",
+          "url": "https://www.youtube.com/watch?v=EQ-YqIjs1Mo"
+        },
+        {
+          "title": "EP.6 [4/4]",
+          "url": "https://www.youtube.com/watch?v=SpMhDTHJVV8"
+        },
+        {
+          "title": "EP.7 [1/4]",
+          "url": "https://www.youtube.com/watch?v=4fVLDUBCbvM"
+        },
+        {
+          "title": "EP.7 [2/4]",
+          "url": "https://www.youtube.com/watch?v=Sb0jxdH3EPU"
+        },
+        {
+          "title": "EP.7 [3/4]",
+          "url": "https://www.youtube.com/watch?v=IxwK1r9JAP4"
+        },
+        {
+          "title": "EP.7 [4/4]",
+          "url": "https://www.youtube.com/watch?v=OrmiHBqEfps"
+        },
+        {
+          "title": "EP.8 [1/4]",
+          "url": "https://www.youtube.com/watch?v=EYAWSkapFSQ"
+        },
+        {
+          "title": "EP.8 [2/4]",
+          "url": "https://www.youtube.com/watch?v=eiVyrAV3c8g"
+        },
+        {
+          "title": "EP.8 [3/4]",
+          "url": "https://www.youtube.com/watch?v=qs21eWu9Vsk"
+        },
+        {
+          "title": "EP.8 [4/4]",
+          "url": "https://www.youtube.com/watch?v=-6P5eUCaFXo"
+        },
+        {
+          "title": "EP.9 [1/4]",
+          "url": "https://www.youtube.com/watch?v=GI24Fyv1lFY"
+        },
+        {
+          "title": "EP.9 [2/4]",
+          "url": "https://www.youtube.com/watch?v=m1EAz3-byFA"
+        },
+        {
+          "title": "EP.9 [3/4]",
+          "url": "https://www.youtube.com/watch?v=yz-Gw4q9lek"
+        },
+        {
+          "title": "EP.9 [4/4]",
+          "url": "https://www.youtube.com/watch?v=DjUd9I8P1Rc"
+        },
+        {
+          "title": "EP.10 [1/4]",
+          "url": "https://www.youtube.com/watch?v=vgOhGBSM28k"
+        },
+        {
+          "title": "EP.10 [2/4]",
+          "url": "https://www.youtube.com/watch?v=bGgTVl296NE"
+        },
+        {
+          "title": "EP.10 [3/4]",
+          "url": "https://www.youtube.com/watch?v=2ZsgxVW8438"
+        },
+        {
+          "title": "EP.10 [4/4]",
+          "url": "https://www.youtube.com/watch?v=2fbzY-L6NW4"
+        },
+        {
+          "title": "EP.11 [1/4]",
+          "url": "https://www.youtube.com/watch?v=IWcvGApv0ao"
+        },
+        {
+          "title": "EP.11 [2/4]",
+          "url": "https://www.youtube.com/watch?v=zqf1WdodQyw"
+        },
+        {
+          "title": "EP.11 [3/4]",
+          "url": "https://www.youtube.com/watch?v=qzGzkRnla9k"
+        },
+        {
+          "title": "EP.11 [4/4]",
+          "url": "https://www.youtube.com/watch?v=bBbHUtoxFeo"
+        },
+        {
+          "title": "EP.12 [1/4]",
+          "url": "https://www.youtube.com/watch?v=FvNAcB1_iYY"
+        },
+        {
+          "title": "EP.12 [2/4]",
+          "url": "https://www.youtube.com/watch?v=K3edVJuKKVs"
+        },
+        {
+          "title": "EP.12 [3/4]",
+          "url": "https://www.youtube.com/watch?v=Jth-zzoh5Lw"
+        },
+        {
+          "title": "EP.12 [4/4]",
+          "url": "https://www.youtube.com/watch?v=MaxA2R3CDzQ"
+        }
+      ]
+    }
+  ]
 }
