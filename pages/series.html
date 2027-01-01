@@ -4,74 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Series Corner | BOKBII WORLD</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    background-color: #fff9ef;
-    background-image: radial-gradient(#efcbb6 1px, transparent 1px);
-    background-size: 24px 24px;
-    color: #766052;
-    font-family: 'Nunito', sans-serif;
-}
-
-nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    padding: 22px;
-    background: #fffdf8;
-    border-bottom: 2px dashed #f1c9ad;
-}
-nav a {
-    color: #766052;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 14px;
-}
-nav a:hover { color: #f58c53; }
-nav a[aria-current="page"] { color: #b87951; }
-
-.hero {
-    text-align: center;
-    padding: 65px 20px 35px;
-}
-.hero-label {
-    color: #e29a6d;
-    letter-spacing: 3px;
-    font-size: 12px;
-    font-weight: 800;
-}
-h1 {
-    font-family: 'Fredoka', sans-serif;
-    font-size: clamp(36px, 6vw, 65px);
-    color: #a97456;
-    margin: 15px 0;
-}
-.subtitle {
-    font-family: 'Caveat', cursive;
-    font-size: 27px;
-    color: #987b69;
-}
-.decorations {
-    font-size: 24px;
-    letter-spacing: 12px;
-    margin: 20px 0;
-}
-
 /* ARTIST COLLECTIONS: homepage-inspired, compact photo cards */
 .collections {
-    max-width: 900px;
+    max-width: 965px;
     margin: 0 auto 15px;
     padding: 0 20px;
 }
 .collections h2 {
     text-align: center;
-    font: 500 clamp(24px, 4vw, 32px) 'Fredoka', sans-serif;
+    font: 600 clamp(24px, 4vw, 32px) 'Fredoka', sans-serif;
     margin: 0 0 18px;
 }
 .collection-grid {
@@ -112,12 +56,15 @@ h1 {
     outline-offset: 3px;
 }
 .collection-name {
-    font: 500 clamp(17px, 2.4vw, 23px) 'Fredoka', sans-serif;
+    font: 600 clamp(17px, 2.4vw, 23px) 'Fredoka', sans-serif;
     overflow-wrap: anywhere;
 }
 .collection-label {
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
+    background: rgba(255,255,255,.6);
+    padding: 6px 8px;
+    border-radius: 20px;
 }
 
 .filters {
@@ -127,42 +74,6 @@ h1 {
     gap: 12px;
     padding: 20px;
 }
-select, input {
-    padding: 13px 18px;
-    border: 2px solid #f1d7c4;
-    border-radius: 25px;
-    background: #fffdf8;
-    color: #766052;
-    font-family: 'Nunito', sans-serif;
-    font-size: 16px;
-    min-width: 0;
-    max-width: 100%;
-}
-.series-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-    gap: 25px;
-    max-width: 1100px;
-    margin: 25px auto;
-    padding: 20px;
-    align-items: stretch;
-}
-.series-card {
-    width: 100%;
-    max-width: 300px;
-    min-width: 0;
-    padding: 16px;
-    border-radius: 25px;
-    box-shadow: 0 5px 15px #a974561a;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.25s;
-}
-.series-card:hover { transform: translateY(-5px); }
-.series-card:nth-child(4n+1) { background: #ffe3cc; }
-.series-card:nth-child(4n+2) { background: #dcecf9; }
-.series-card:nth-child(4n+3) { background: #fff0c5; }
-.series-card:nth-child(4n+4) { background: #f9dce7; }
 .poster {
     display: block;
     width: 100%;
@@ -180,28 +91,18 @@ select, input {
 .series-card h2 {
     font-family: 'Fredoka', sans-serif;
     font-size: 22px;
-    margin-bottom: 5px;
+    margin: 12px 0 6px;
     overflow-wrap: anywhere;
 }
 .series-card p {
     font-size: 14px;
     line-height: 1.6;
+    margin-bottom: 12px;
 }
-button {
-    border: none;
-    border-radius: 25px;
-    padding: 12px 20px;
-    background: #fffdf8;
-    color: #766052;
-    font-family: 'Nunito', sans-serif;
-    font-weight: 800;
-    cursor: pointer;
-    min-height: 44px;
-}
-button:hover { background: #fff0b5; }
 .explore-button {
     width: 100%;
     margin-top: auto;
+    background: rgba(255,255,255,.8);
 }
 .empty-message {
     grid-column: 1 / -1;
@@ -215,18 +116,24 @@ dialog {
     width: min(900px, 94%);
     max-height: 90vh;
     overflow-y: auto;
-    border: 2px solid #f1c9ad;
+    border: 3px solid white;
+    margin: auto;
+    box-shadow: 0 8px 25px #76503d35;
     border-radius: 25px;
     padding: 25px;
     background: #fff9ef;
-    color: #766052;
+    color: var(--brown);
 }
 dialog::backdrop { background: rgba(70, 45, 30, 0.55); }
 #dialogTitle {
     font-size: clamp(24px, 4vw, 40px);
     overflow-wrap: anywhere;
     clear: both;
+    margin: 12px 0;
 }
+#dialogDescription { line-height:1.65; margin: 10px 0 18px; }
+#dialogTitle, #seriesDialog h2, #seriesDialog h3 { font-family: Fredoka, sans-serif; }
+#episodeTitle { margin: 14px 0 10px; }
 .close-button {
     float: right;
     background: #f9dce7;
@@ -251,24 +158,9 @@ dialog::backdrop { background: rgba(70, 45, 30, 0.55); }
     color: #b87951;
     font-weight: 800;
 }
-footer {
-    text-align: center;
-    padding: 40px 20px;
-    font-family: 'Caveat', cursive;
-    font-size: 23px;
-    color: #a88a76;
-}
 
 /* PHONE FRIENDLY DESIGN */
 @media (max-width: 600px) {
-    nav {
-        gap: 15px;
-        padding: 18px 10px;
-    }
-    nav a { font-size: 11px; }
-    .hero { padding: 35px 15px 15px; }
-    h1 { font-size: 36px; }
-    .subtitle { font-size: 23px; }
     .collections {
         max-width: 410px;
         padding: 0 15px;
@@ -307,14 +199,6 @@ footer {
         width: 100%;
     }
     .filters select { width: 100%; }
-    .series-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-        padding: 15px;
-        margin: 10px auto;
-        justify-items: center;
-    }
-    .series-card { max-width: 380px; }
     .series-card h2 { font-size: 21px; }
     dialog {
         padding: 15px;
@@ -329,25 +213,29 @@ footer {
         padding: 10px 6px;
         font-size: 13px;
     }
-    footer { font-size: 20px; }
 }
 </style>
 </head>
 
-<body>
-<nav aria-label="Main navigation">
-    <a href="../index.html">HOME</a>
-    <a href="archive.html">ARCHIVE</a>
-    <a href="series.html" aria-current="page">SERIES CORNER</a>
-</nav>
-
-<header class="hero">
-    <div class="hero-label">♡ BOKBII WORLD PRESENTS ♡</div>
-    <h1>Our Series Corner</h1>
-    <div class="subtitle">Every story, every character, every memory.</div>
-    <div class="decorations">🧡 🎬 🩵 ⭐</div>
+<body class="series-page">
+<header class="site-header">
+    <a href="../index.html" class="logo">BOKBII <span>WORLD ♡</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html">HOME</a>
+        <a href="archive.html">ARCHIVE</a>
+        <a href="series.html" class="active" aria-current="page">SERIES CORNER</a>
+        <a href="../index.html#about">ABOUT</a>
+        <a href="../index.html#contact">CONTACT</a>
+    </nav>
 </header>
 
+<section class="page-intro">
+    <div class="eyebrow">♡ BOKBII WORLD PRESENTS ♡</div>
+    <h1>Our Series <span>Corner ♡</span></h1>
+    <p>Every story, every character, every memory.</p>
+</section>
+
+<div class="series-collection-panel">
 <section class="collections" aria-labelledby="collectionHeading">
     <h2 id="collectionHeading">Explore by artist ♡</h2>
     <div class="collection-grid">
@@ -382,6 +270,8 @@ footer {
     </select>
 </section>
 
+</div>
+
 <main id="seriesGrid" class="series-grid" aria-live="polite">
     <div class="empty-message">Loading our small collection... ♡</div>
 </main>
@@ -396,10 +286,10 @@ footer {
     <div id="videoPlayer" class="video-player"></div>
 </dialog>
 
-<footer>
-    Made with love, by a fan, for the fans ♡
-    <br>
-    BOKBII WORLD 🧡🩵
+<footer class="site-footer">
+    <p>Made with love by Nita, for our small universe ♡</p>
+    <p>BOKBII WORLD 🧡 🩵</p>
+    <small>Unofficial fan-made archive · <a href="../index.html#contact">Contact Nita</a></small>
 </footer>
 
 <script>
