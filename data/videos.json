@@ -1,8 +1,25 @@
 {
   "website": "BOKBII WORLD",
   "description": "GeminiFourth Video Archive",
-  "version": 1,
+  "version": 2,
   "videos": [
+    {
+      "id": "jYprLFRmPMw",
+      "title": "Get to know Septave | Gemini's early music journey",
+      "originalTitle": "🎸[ทำความรู้จัก] วง \"Septave\" วงที่ Cool ที่สุดใน Grammy Vocal Studio",
+      "date": "2018-08-30",
+      "uploadDate": "2018-08-30",
+      "eventDate": null,
+      "artist": "Gemini",
+      "category": "Music",
+      "platform": "YouTube",
+      "creator": "Grammy Vocal Studio",
+      "official": true,
+      "language": "Thai",
+      "url": "https://www.youtube.com/watch?v=jYprLFRmPMw",
+      "description": "An introduction to Septave, the band associated with Gemini's early music activities at Grammy Vocal Studio before his GMMTV career.",
+      "tags": ["Gemini", "เจมีไนน์", "Septave", "Pre-debut", "2018"]
+    },
     {
       "id": "Vx9M_fvgWjU",
       "title": "Get to know Gemini | Thailand School Star 2019",
@@ -18,13 +35,7 @@
       "language": "Thai",
       "url": "https://www.youtube.com/watch?v=Vx9M_fvgWjU",
       "description": "Meet Gemini during his participation in Thailand School Star 2019 as contestant TSS09. An early memory from before his acting debut.",
-      "tags": [
-        "Gemini",
-        "เจมีไนน์",
-        "Thailand School Star",
-        "TSS09",
-        "2019"
-      ]
+      "tags": ["Gemini", "เจมีไนน์", "Thailand School Star", "TSS09", "2019"]
     },
     {
       "id": "F6gp2usVf24",
@@ -41,13 +52,7 @@
       "language": "Thai",
       "url": "https://www.youtube.com/watch?v=F6gp2usVf24",
       "description": "Meet Fourth as contestant TSS04 during Thailand School Star 2019, the competition he would go on to win in the male category.",
-      "tags": [
-        "Fourth",
-        "โฟร์ท",
-        "Thailand School Star",
-        "TSS04",
-        "2019"
-      ]
+      "tags": ["Fourth", "โฟร์ท", "Thailand School Star", "TSS04", "2019"]
     },
     {
       "id": "iTuUr9CksCI",
@@ -64,15 +69,7 @@
       "language": "Thai",
       "url": "https://www.youtube.com/watch?v=iTuUr9CksCI",
       "description": "Highlights from the Thailand School Star 2019 final, in which Gemini and Fourth participated and Fourth won the male category. An important milestone before their later work as a pair.",
-      "tags": [
-        "Gemini",
-        "Fourth",
-        "GeminiFourth",
-        "Thailand School Star",
-        "Final Day",
-        "2019",
-        "Memory Lane"
-      ]
+      "tags": ["Gemini", "Fourth", "GeminiFourth", "Thailand School Star", "Final Day", "2019", "Memory Lane"]
     },
     {
       "id": "QUr8-TAv_XA",
@@ -89,16 +86,60 @@
       "language": "Thai",
       "url": "https://www.youtube.com/watch?v=QUr8-TAv_XA",
       "description": "Fourth and Earn join Tay Tawan and Arm at the Red Cross Fair following their Thailand School Star 2019 victories.",
-      "tags": [
-        "Fourth",
-        "โฟร์ท",
-        "Tay Tawan",
-        "Arm",
-        "Earn",
-        "Variety Show",
-        "English Subtitles",
-        "2019"
-      ]
+      "tags": ["Fourth", "โฟร์ท", "Tay Tawan", "Arm", "Earn", "Variety Show", "English Subtitles", "2019"]
+    },
+    {
+      "id": "altv-steam-gen-20200925",
+      "title": "STEAM Gen | Fourth's educational challenge",
+      "originalTitle": "STEAM Gen เกมวัดกึ๋น ตอน น้ำใสไร้ขวด",
+      "date": "2020-09-25",
+      "dateType": "broadcast",
+      "uploadDate": null,
+      "eventDate": null,
+      "artist": "Fourth",
+      "category": "Program",
+      "platform": "ALTV",
+      "creator": "ALTV / Thai PBS",
+      "official": true,
+      "language": "Thai",
+      "url": "https://altv.thaipbs.or.th/programs/knowledge-pool/5f6db91b3ce21eeb89c3a89c?type=episode",
+      "thumbnail": "https://images.altv.tv/images/gallery-images/7kCYzqEDj.png/cover1280w1280h/image.jpg",
+      "description": "Fourth participates alongside Mimi and Ice in an educational programme involving science, creativity and problem-solving challenges.",
+      "tags": ["Fourth", "โฟร์ท", "ALTV", "STEAM Gen", "Thai PBS", "2020"]
+    },
+    {
+      "id": "G1X3sDOY7sQ",
+      "title": "My School President | 2021 Pilot Trailer",
+      "originalTitle": "GMMTV 2022 | แฟนผมเป็นประธานนักเรียน [My School President]",
+      "date": "2021-12-01",
+      "uploadDate": "2021-12-01",
+      "eventDate": "2021-12-01",
+      "artist": "GeminiFourth",
+      "category": "Trailer",
+      "platform": "YouTube",
+      "creator": "GMMTV OFFICIAL",
+      "official": true,
+      "language": "Thai",
+      "url": "https://www.youtube.com/watch?v=G1X3sDOY7sQ",
+      "description": "The original My School President pilot trailer introduced during GMMTV 2022: BORDERLESS, ahead of the series premiere in December 2022.",
+      "tags": ["Gemini", "Fourth", "GeminiFourth", "My School President", "TinnGun", "MSP", "2021"]
+    },
+    {
+      "id": "g5eXTke9Cvs",
+      "title": "Moonlight Chicken | 2021 Pilot Trailer",
+      "originalTitle": "GMMTV 2022 | Midnight Series : Moonlight Chicken พระจันทร์มันไก่",
+      "date": "2021-12-01",
+      "uploadDate": "2021-12-01",
+      "eventDate": "2021-12-01",
+      "artist": "GeminiFourth",
+      "category": "Trailer",
+      "platform": "YouTube",
+      "creator": "GMMTV OFFICIAL",
+      "official": true,
+      "language": "Thai",
+      "url": "https://www.youtube.com/watch?v=g5eXTke9Cvs",
+      "description": "The original announcement trailer for Moonlight Chicken, a project featuring Gemini and Fourth that eventually premiered in 2023.",
+      "tags": ["Gemini", "Fourth", "GeminiFourth", "Moonlight Chicken", "HeartLiming", "2021"]
     }
   ]
 }
