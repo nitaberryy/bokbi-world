@@ -462,6 +462,99 @@ h1, h2, h3, .logo {
     }
 }
 /* Keep archive video cards consistent in size */
+/* BOKBII WORLD - MOBILE FRIENDLY ARCHIVE */
+
+@media (max-width: 650px) {
+
+    .site-header {
+        position: static;
+        flex-direction: column;
+        padding: 18px 12px;
+        gap: 12px;
+    }
+
+    .main-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 11px;
+    }
+
+    .page-intro {
+        padding: 30px 15px;
+    }
+
+    .page-intro h1 {
+        font-size: 34px;
+    }
+
+    .container {
+        width: calc(100% - 24px);
+        margin: 24px auto;
+        padding: 15px;
+        border-radius: 20px;
+        min-width: 0;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .year-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .year-list button {
+        font-size: 13px;
+        padding: 10px 15px;
+    }
+
+    .archive-filters {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .archive-filters input,
+    .archive-filters select {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+    .video-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .video-card {
+        width: 100%;
+        max-width: 430px;
+        margin-inline: auto;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .video-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
+
+    .video-card h2,
+    .video-card h3 {
+        overflow-wrap: anywhere;
+    }
+}
 
 #videoGrid {
     grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
