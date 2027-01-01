@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Share your favourite GeminiFourth and Look Khunnoo memories, fan creations, and letters with the BOKBII WORLD community.">
+<title>BokBii Community ♡ | BOKBII WORLD</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.community-page .page-intro .contribute-button { margin-top: 22px; }
+.contribute-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 24px;
+    font: 900 15px 'Nunito', sans-serif;
+    color: white;
+    background: #a9532a;
+    border-radius: 30px;
+    box-shadow: 0 4px 0 #854321;
+    transition: transform .2s;
+}
+.contribute-button:hover { transform: translateY(-2px); }
+.community-content { max-width: 1250px; width: calc(100% - 50px); margin: 0 auto 50px; }
+.community-title { text-align: center; font: 600 clamp(27px, 3.5vw, 36px)/1.2 'Fredoka', sans-serif; margin: 0 0 20px; }
+.contribution-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 35px;
+}
+.contribution-card {
+    min-width: 0; border: 4px solid white; border-radius: 25px; padding: 24px 18px;
+    text-align: center; box-shadow: var(--card-shadow); background: var(--peach-card);
+}
+.contribution-card:nth-child(2) { background: var(--blue-card); }
+.contribution-card:nth-child(3) { background: var(--pink-card); }
+.contribution-card:nth-child(4) { background: var(--yellow-card); }
+.contribution-card .symbol { font-size: 32px; line-height: 1.2; display: block; margin-bottom: 12px; }
+.contribution-card h3 { font: 600 22px/1.2 'Fredoka', sans-serif; margin-bottom: 8px; overflow-wrap: anywhere; }
+.contribution-card p { font-size: 14px; line-height: 1.65; font-weight: 700; }
+.wall {
+    background: rgba(255,255,255,.55); border: 4px solid white; border-radius: 30px;
+    padding: 28px 25px; box-shadow: var(--card-shadow); margin-bottom: 28px;
+}
+.wall .community-title { margin-bottom: 9px; }
+.wall-intro { text-align: center; line-height: 1.6; font-weight: 700; font-size: 15px; margin-bottom: 22px; }
+.message-grid {
+    display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,250px),1fr));
+    align-items: stretch; gap: 18px;
+}
+.message-card {
+    padding: 20px; border-radius: 20px; background: var(--peach-card);
+    border: 3px solid white; box-shadow: var(--card-shadow); min-width: 0;
+}
+.message-card:nth-child(4n+2) { background: var(--blue-card); }
+.message-card:nth-child(4n+3) { background: var(--yellow-card); }
+.message-card:nth-child(4n+4) { background: var(--pink-card); }
+.message-name { font: 600 20px/1.2 'Fredoka', sans-serif; margin-bottom: 9px; overflow-wrap: anywhere; }
+.message-date { font: 800 12px 'Nunito', sans-serif; opacity: .85; margin-bottom: 9px; }
+.message-text { line-height: 1.7; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wall-empty { grid-column: 1 / -1; padding: 25px 15px; text-align: center; background: #fffdf8; border: 2px dashed var(--border); border-radius: 20px; }
+.wall-empty p { font: 600 24px 'Caveat', cursive; margin-bottom: 8px; }
+.wall-empty a { font: 900 14px 'Nunito', sans-serif; text-decoration: underline; text-underline-offset: 3px; }
+.community-note {
+    background: var(--gradient); border: 4px solid white; border-radius: 27px; padding: 24px;
+    display: grid; grid-template-columns: 100px minmax(0,1fr); gap: 20px; align-items: center;
+}
+.community-note img { width: 100px; aspect-ratio: 1; object-fit: cover; border: 5px solid white; border-radius: 18px; box-shadow: var(--card-shadow); }
+.community-note h2 { margin-bottom: 7px; font: 600 25px/1.2 'Fredoka', sans-serif; }
+.community-note ul { display: grid; gap: 5px; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.community-note a { font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) {
+    .contribution-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 600px) {
+    .community-content { width: calc(100% - 26px); margin-bottom: 30px; }
+    .contribution-grid { gap: 10px; margin-bottom: 24px; }
+    .contribution-card { padding: 16px 9px; border-radius: 21px; border-width: 3px; }
+    .contribution-card .symbol { font-size: 27px; }
+    .contribution-card h3 { font-size: 18px; }
+    .contribution-card p { font-size: 13px; }
+    .wall { padding: 20px 13px; border-radius: 24px; }
+    .message-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .community-note { padding: 18px 14px; grid-template-columns: 1fr; text-align: center; }
+    .community-note img { margin: 0 auto; }
+    .community-note ul { text-align: left; }
+}
+</style>
+</head>
+<body class="community-page">
+<header class="site-header">
+    <a href="../index.html" class="logo">BOKBII <span>WORLD ♡</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html">HOME</a>
+        <a href="archive.html">ARCHIVE</a>
+        <a href="series.html">SERIES CORNER</a>
+        <a href="community.html" class="active" aria-current="page">COMMUNITY</a>
+        <a href="../index.html#about">ABOUT</a>
+        <a href="../index.html#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="page-intro">
+    <div class="eyebrow">MADE BY FANS, FOR FANS ♡</div>
+    <h1>BokBii <span>Community ♡</span></h1>
+    <p>Our small universe grows with every memory you share. Leave a letter, suggest a moment, or share a fan edit with the community.</p>
+    <a class="contribute-button" href="https://forms.gle/gNFM3ws29os235HH8" target="_blank" rel="noopener noreferrer">Share a contribution →</a>
+</section>
+
+<main class="community-content">
+    <section aria-labelledby="contribute-title">
+        <h2 class="community-title" id="contribute-title">What would you like to share? ♡</h2>
+        <div class="contribution-grid">
+            <article class="contribution-card">
+                <span class="symbol" aria-hidden="true">💌</span>
+                <h3>Letters to GemFot</h3>
+                <p>Leave a message for Gemini, Fourth or Look Khunnoo.</p>
+            </article>
+            <article class="contribution-card">
+                <span class="symbol" aria-hidden="true">📮</span>
+                <h3>Missing memories</h3>
+                <p>Suggest public event clips, videos and moments for the archive.</p>
+            </article>
+            <article class="contribution-card">
+                <span class="symbol" aria-hidden="true">🎀</span>
+                <h3>Fan creations</h3>
+                <p>Share an edit using its original public post link and creator credit.</p>
+            </article>
+            <article class="contribution-card">
+                <span class="symbol" aria-hidden="true">⭐</span>
+                <h3>Requests &amp; corrections</h3>
+                <p>Suggest improvements, correct a date or report an incorrect link.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="wall" aria-labelledby="wall-title">
+        <h2 class="community-title" id="wall-title">Letters from BokBii ♡</h2>
+        <p class="wall-intro">A little collection of fan messages shared with permission, after review by Nita.</p>
+        <div id="messageGrid" class="message-grid" aria-live="polite">
+            <div class="wall-empty"><p>Loading our letters… ♡</p></div>
+        </div>
+        <noscript><p class="wall-intro">Enable JavaScript to see approved letters. You can still use the contribution link above.</p></noscript>
+    </section>
+
+    <section class="community-note" aria-labelledby="community-note-title">
+        <img src="../assets/look-khunnoo.jpg" alt="Look Khunnoo" loading="lazy">
+        <div>
+            <h2 id="community-note-title">Keep our little corner kind ♡</h2>
+            <ul>
+                <li>Messages in every language are welcome. Please be respectful.</li>
+                <li>Share only public links, credit the original creator, and avoid private recordings or personal details.</li>
+                <li>Submissions go to Nita through Google Forms. They are not posted automatically; only reviewed contributions with permission may appear publicly.</li>
+                <li>To request a correction or removal, <a href="../index.html#contact">contact Nita</a>.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <p>Made with love by Nita, for our small universe ♡</p>
+    <p>BOKBII WORLD 🧡 🩵</p>
+    <small>Unofficial fan-made archive · <a href="../index.html#contact">Contact Nita</a></small>
+</footer>
+
+<script>
+/* This file reads only a hand-curated, public list of previously approved
+   messages. Never put the Google Forms responses spreadsheet or private data
+   in this repository. */
+(function () {
+    const grid = document.getElementById("messageGrid");
+    const formURL = "https://forms.gle/gNFM3ws29os235HH8";
+    function showEmpty(isError) {
+        const box = document.createElement("div");
+        box.className = "wall-empty";
+        const text = document.createElement("p");
+        text.textContent = isError
+            ? "Our letter wall is being prepared ♡"
+            : "Be the first to leave a letter ♡";
+        const link = document.createElement("a");
+        link.href = formURL;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Leave a message for GemFot →";
+        box.append(text, link);
+        grid.replaceChildren(box);
+    }
+    function makeCard(item) {
+        const card = document.createElement("article");
+        card.className = "message-card";
+        const name = document.createElement("h3");
+        name.className = "message-name";
+        name.textContent = typeof item.name === "string" && item.name.trim()
+            ? item.name.trim() : "Anonymous BokBii";
+        const message = document.createElement("p");
+        message.className = "message-text";
+        message.textContent = item.message;
+        card.appendChild(name);
+        if (typeof item.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
+            const date = document.createElement("p");
+            date.className = "message-date";
+            date.textContent = item.date;
+            card.appendChild(date);
+        }
+        card.appendChild(message);
+        return card;
+    }
+    fetch("../data/community.json", {cache:"no-store"})
+        .then(response => {
+            if (!response.ok) throw new Error("Unable to load messages");
+            return response.json();
+        })
+        .then(data => {
+            const messages = Array.isArray(data.messages) ? data.messages.filter(
+                item => item && item.approved === true &&
+                    typeof item.message === "string" && item.message.trim()
+            ) : [];
+            if (!messages.length) { showEmpty(false); return; }
+            grid.replaceChildren(...messages.map(makeCard));
+        })
+        .catch(() => showEmpty(true));
+})();
+</script>
+</body>
+</html>
