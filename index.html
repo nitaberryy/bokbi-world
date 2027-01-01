@@ -4,78 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BOKBII WORLD ♡</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <style>
-:root {
-    --orange: #ffad78;
-    --blue: #b9ddf2;
-    --yellow: #ffe9a9;
-    --cream: #fff9ef;
-    --pink: #f8dce5;
-    --brown: #76503d;
-}
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-html {
-    scroll-behavior: smooth;
-}
-body {
-    background: var(--cream);
-    color: var(--brown);
-    font-family: 'Nunito', sans-serif;
-    overflow-x: hidden;
-}
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-/* NAVIGATION */
-header {
-    min-height: 76px;
-    padding: 12px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(255,249,239,0.96);
-    border-bottom: 1px solid #f5e3d2;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-.logo {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 30px;
-    font-weight: 700;
-    flex-shrink: 0;
-}
-.logo span,
-h1 span,
-.section h2 span {
-    color: #f58c53;
-}
-nav {
-    display: flex;
-    gap: 6px;
-    align-items: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-}
-nav a {
-    font-weight: 900;
-    font-size: 14px;
-    padding: 10px 14px;
-    border-radius: 30px;
-    white-space: nowrap;
-}
-nav a:hover,
-nav a.active {
-    background: #ffe0cb;
-}
-
 /* HERO SECTION */
 .hero {
     max-width: 1350px;
@@ -170,6 +100,7 @@ h1 {
 
 /* DISCOVERY SECTION */
 .section {
+    scroll-margin-top: 170px;
     max-width: 1250px;
     padding: 30px 25px 65px;
     margin: auto;
@@ -341,30 +272,8 @@ nav a:focus-visible,
     .social-link { padding: 10px 13px; flex: 1 1 125px; }
 }
 
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 30px;
-    background: #fff0df;
-    font-family: 'Caveat', cursive;
-    font-size: 23px;
-}
-
 /* TABLET */
 @media(max-width: 850px) {
-    header {
-        flex-direction: column;
-        gap: 12px;
-    }
-    nav {
-        gap: 5px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-    nav a {
-        font-size: 12px;
-        padding: 8px 12px;
-    }
     .hero {
         grid-template-columns: 1fr 1fr;
         padding: 20px;
@@ -425,14 +334,14 @@ footer {
 }
 </style>
 </head>
-<body>
+<body class="home-page">
 
-<header>
+<header class="site-header">
     <a href="index.html" class="logo">
         BOKBII <span>WORLD ♡</span>
     </a>
-    <nav aria-label="Main navigation">
-        <a href="index.html" class="active">HOME</a>
+    <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="active" aria-current="page">HOME</a>
         <a href="pages/archive.html">ARCHIVE</a>
         <a href="pages/series.html">SERIES CORNER</a>
         <a href="#about">ABOUT</a>
@@ -557,10 +466,10 @@ footer {
 
 </main>
 
-<footer>
-    made with love by Nita, for our small universe ♡
-    <br>
-    BOKBII WORLD © 2026
+<footer class="site-footer">
+    <p>Made with love by Nita, for our small universe ♡</p>
+    <p>BOKBII WORLD 🧡 🩵</p>
+    <small>Unofficial fan-made archive · <a href="index.html#contact">Contact Nita</a></small>
 </footer>
 </body>
 </html>
