@@ -10,10 +10,7 @@
 /* Compact Series Corner cards */
 
 .series-grid {
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(min(100%, 230px), 1fr)
-    );
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
     align-items: stretch;
 }
 
@@ -25,20 +22,18 @@
 }
 
 .poster {
-    display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
-    object-fit: cover;
-}
-
-.series-card h2 {
-    font-size: 22px;
+    object-fit: contain;
+    display: block;
 }
 
 .explore-button {
     margin-top: auto;
 }
-<style>
+
+</style>
 
 * {
     box-sizing: border-box;
