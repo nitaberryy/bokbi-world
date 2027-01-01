@@ -7,33 +7,8 @@
 <title>Series Corner | BOKBII WORLD</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-/* Compact Series Corner cards */
 
-.series-grid {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
-    align-items: stretch;
-}
-
-.series-card {
-    width: 100%;
-    max-width: 300px;
-    display: flex;
-    flex-direction: column;
-}
-
-.poster {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    display: block;
-}
-
-.explore-button {
-    margin-top: auto;
-}
-
-</style>
+<style>
 
 * {
     box-sizing: border-box;
@@ -115,23 +90,30 @@ select, input {
     background: #fffdf8;
     color: #766052;
     font-family: 'Nunito', sans-serif;
-    font-size: 14px;
+    font-size: 16px;
+    min-width: 0;
     max-width: 100%;
 }
 
 .series-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
     gap: 25px;
     max-width: 1100px;
     margin: 25px auto;
     padding: 20px;
+    align-items: stretch;
 }
 
 .series-card {
+    width: 100%;
+    max-width: 300px;
+    min-width: 0;
     padding: 16px;
     border-radius: 25px;
     box-shadow: 0 5px 15px #a974561a;
+    display: flex;
+    flex-direction: column;
     transition: transform 0.25s;
 }
 
@@ -156,9 +138,11 @@ select, input {
 }
 
 .poster {
+    display: block;
     width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
     border-radius: 15px;
     background: #fff9ef;
 }
@@ -171,8 +155,9 @@ select, input {
 
 .series-card h2 {
     font-family: 'Fredoka', sans-serif;
-    font-size: 24px;
+    font-size: 22px;
     margin-bottom: 5px;
+    overflow-wrap: anywhere;
 }
 
 .series-card p {
@@ -189,6 +174,7 @@ button {
     font-family: 'Nunito', sans-serif;
     font-weight: 800;
     cursor: pointer;
+    min-height: 44px;
 }
 
 button:hover {
@@ -197,7 +183,7 @@ button:hover {
 
 .explore-button {
     width: 100%;
-    margin-top: 10px;
+    margin-top: auto;
 }
 
 .empty-message {
@@ -207,11 +193,6 @@ button:hover {
     border: 2px dashed #efcbb6;
     border-radius: 25px;
     padding: 45px 20px;
-}
-
-.empty-message h2 {
-    font-family: 'Fredoka', sans-serif;
-    color: #c58e6b;
 }
 
 dialog {
@@ -227,6 +208,12 @@ dialog {
 
 dialog::backdrop {
     background: rgba(70, 45, 30, 0.55);
+}
+
+#dialogTitle {
+    font-size: clamp(24px, 4vw, 40px);
+    overflow-wrap: anywhere;
+    clear: both;
 }
 
 .close-button {
@@ -246,6 +233,7 @@ dialog::backdrop {
 }
 
 .video-player iframe {
+    display: block;
     width: 100%;
     aspect-ratio: 16 / 9;
     border: none;
@@ -267,6 +255,84 @@ footer {
     color: #a88a76;
 }
 
+/* PHONE FRIENDLY DESIGN */
+
+@media (max-width: 600px) {
+
+    nav {
+        gap: 15px;
+        padding: 18px 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 35px 15px 15px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .subtitle {
+        font-size: 23px;
+    }
+
+    .filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 15px;
+        gap: 10px;
+    }
+
+    #search {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .filters select {
+        width: 100%;
+    }
+
+    .series-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 15px;
+        margin: 10px auto;
+        justify-items: center;
+    }
+
+    .series-card {
+        max-width: 380px;
+    }
+
+    .series-card h2 {
+        font-size: 21px;
+    }
+
+    dialog {
+        padding: 15px;
+        border-radius: 20px;
+    }
+
+    .episode-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .episode-list button {
+        padding: 10px 6px;
+        font-size: 13px;
+    }
+
+    footer {
+        font-size: 20px;
+    }
+}
+
 </style>
 </head>
 
@@ -279,9 +345,7 @@ footer {
 </nav>
 
 <header class="hero">
-    <div class="hero-label">
-        ♡ BOKBII WORLD PRESENTS ♡
-    </div>
+    <div class="hero-label">♡ BOKBII WORLD PRESENTS ♡</div>
 
     <h1>Our Series Corner</h1>
 
@@ -289,48 +353,36 @@ footer {
         Every story, every character, every memory.
     </div>
 
-    <div class="decorations">
-        🧡 🎬 🩵 ⭐
-    </div>
+    <div class="decorations">🧡 🎬 🩵 ⭐</div>
 </header>
 
 <section class="filters">
+    <input id="search" type="search"
+           aria-label="Search series"
+           placeholder="Find your favourite series...">
 
-    <input
-        id="search"
-        type="search"
-        placeholder="Find your favourite series..."
-    >
-
-    <select id="year">
+    <select id="year" aria-label="Filter by year">
         <option value="">All years</option>
     </select>
 
-    <select id="artist">
+    <select id="artist" aria-label="Filter by artist">
         <option value="">All artists</option>
         <option value="Gemini">Gemini</option>
         <option value="Fourth">Fourth</option>
         <option value="GeminiFourth">GeminiFourth</option>
     </select>
-
 </section>
 
 <main id="seriesGrid" class="series-grid">
-
     <div class="empty-message">
-        Loading our little collection... ♡
+        Loading our small collection... ♡
     </div>
-
 </main>
 
-<dialog id="seriesDialog">
-
-    <button id="closeDialog" class="close-button">
-        Close ✕
-    </button>
+<dialog id="seriesDialog" aria-labelledby="dialogTitle">
+    <button id="closeDialog" class="close-button">Close ✕</button>
 
     <h1 id="dialogTitle"></h1>
-
     <p id="dialogDescription"></p>
 
     <h2>Choose an episode ♡</h2>
@@ -338,9 +390,7 @@ footer {
     <div id="episodeList" class="episode-list"></div>
 
     <h3 id="episodeTitle"></h3>
-
     <div id="videoPlayer" class="video-player"></div>
-
 </dialog>
 
 <footer>
@@ -361,12 +411,15 @@ const dialog = document.getElementById("seriesDialog");
 const player = document.getElementById("videoPlayer");
 
 function safeUrl(value) {
+    if (typeof value !== "string" || !value.trim()) return "";
+
     try {
         const url = new URL(value, location.href);
         if (["https:", "http:"].includes(url.protocol)) {
             return url.href;
         }
     } catch (error) {}
+
     return "";
 }
 
@@ -384,7 +437,7 @@ function youtubeId(value) {
             host === "m.youtube.com"
         ) {
             id = url.searchParams.get("v") ||
-                 url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1];
+                url.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1];
         }
 
         return /^[A-Za-z0-9_-]{11}$/.test(id || "") ? id : "";
@@ -395,9 +448,7 @@ function youtubeId(value) {
 }
 
 async function loadSeries() {
-
     try {
-
         const response = await fetch("../data/series.json");
 
         if (!response.ok) {
@@ -422,7 +473,6 @@ async function loadSeries() {
         renderSeries();
 
     } catch (error) {
-
         grid.textContent = "";
 
         const message = document.createElement("div");
@@ -431,17 +481,13 @@ async function loadSeries() {
             "Our collection couldn't load right now. Please try again later ♡";
 
         grid.appendChild(message);
-
     }
-
 }
 
 function renderSeries() {
-
     const keyword = search.value.toLowerCase().trim();
 
     const filtered = allSeries.filter(item => {
-
         const matchesSearch = [
             item.title,
             item.description,
@@ -455,31 +501,16 @@ function renderSeries() {
             !artist.value || item.artist === artist.value;
 
         return matchesSearch && matchesYear && matchesArtist;
-
     });
 
     grid.textContent = "";
 
     if (filtered.length === 0) {
-
         const message = document.createElement("div");
         message.className = "empty-message";
-
-        const heading = document.createElement("h2");
-        heading.textContent = allSeries.length === 0
-            ? "Our little collection is growing ♡"
-            : "No matching series found ♡";
-
-        const description = document.createElement("p");
-        description.textContent = allSeries.length === 0
-            ? "Beautiful stories and memories will be added here soon."
-            : "Try changing your search or filters.";
-
-        message.append(heading, description);
+        message.textContent = "No matching series found ♡";
         grid.appendChild(message);
-
         return;
-
     }
 
     filtered.forEach(item => {
@@ -489,24 +520,18 @@ function renderSeries() {
 
         const posterUrl = safeUrl(item.poster);
 
-        if (item.poster && posterUrl) {
-
+        if (posterUrl) {
             const image = document.createElement("img");
             image.className = "poster";
             image.src = posterUrl;
             image.alt = item.title || "Series poster";
             image.loading = "lazy";
-
             card.appendChild(image);
-
         } else {
-
             const placeholder = document.createElement("div");
             placeholder.className = "poster poster-placeholder";
             placeholder.textContent = "🎬";
-
             card.appendChild(placeholder);
-
         }
 
         const title = document.createElement("h2");
@@ -525,15 +550,11 @@ function renderSeries() {
         button.onclick = () => openSeries(item);
 
         card.append(title, details, description, button);
-
         grid.appendChild(card);
-
     });
-
 }
 
 function openSeries(item) {
-
     document.getElementById("dialogTitle").textContent =
         item.title || "Series";
 
@@ -551,31 +572,22 @@ function openSeries(item) {
         : [];
 
     episodes.forEach((episode, index) => {
-
         const button = document.createElement("button");
 
         button.textContent =
             episode.title || `Episode ${index + 1}`;
 
         button.onclick = () => playEpisode(episode);
-
         episodeList.appendChild(button);
-
     });
 
     if (episodes.length > 0) {
-
         playEpisode(episodes[0]);
-
     } else {
-
-        episodeList.textContent =
-            "Episodes will be added soon ♡";
-
+        episodeList.textContent = "Episodes will be added soon ♡";
     }
 
     dialog.showModal();
-
 }
 
 function playEpisode(episode) {
@@ -589,7 +601,6 @@ function playEpisode(episode) {
     const originalUrl = safeUrl(episode.url);
 
     if (id) {
-
         const iframe = document.createElement("iframe");
 
         iframe.src =
@@ -601,21 +612,17 @@ function playEpisode(episode) {
             "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
 
         iframe.allowFullscreen = true;
-
         player.appendChild(iframe);
-
     } else {
-
         const message = document.createElement("p");
+
         message.textContent =
             "Embedded playback is unavailable for this episode.";
 
         player.appendChild(message);
-
     }
 
     if (originalUrl) {
-
         const link = document.createElement("a");
 
         link.href = originalUrl;
@@ -625,9 +632,7 @@ function playEpisode(episode) {
         link.textContent = "Watch on the original channel ↗";
 
         player.appendChild(link);
-
     }
-
 }
 
 document.getElementById("closeDialog")
