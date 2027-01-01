@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A scrapbook of the GeminiFourth journey, from early memories to series, concerts and Look Khunnoo.">
+<title>Memory Lane ♡ | BOKBII WORLD</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --orange:#f58c53; --peach:#ffe0cb; --blue:#d9eefa; --yellow:#fff0bb; --pink:#f8dce5; --cream:#fff9ef; --brown:#76503d; --line:#e9d4c1; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Nunito',sans-serif; color:var(--brown); background-color:var(--cream); background-image:radial-gradient(#e8d8c6 1px,transparent 1px); background-size:24px 24px; }
+a { color:inherit; text-decoration:none; }
+button, select { font:inherit; color:inherit; }
+a:focus-visible,button:focus-visible,select:focus-visible { outline:3px solid #a76337; outline-offset:3px; }
+header { min-height:76px; padding:12px 7%; display:flex; align-items:center; justify-content:space-between; gap:16px; background:rgba(255,249,239,.97); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+.logo { font-family:'Fredoka',sans-serif; font-size:clamp(23px,3vw,30px); font-weight:700; white-space:nowrap; }
+.logo span,h1 span { color:var(--orange); }
+nav { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+nav a { padding:9px 14px; border-radius:30px; font-weight:900; font-size:13px; white-space:nowrap; }
+nav a:hover,nav a.active { background:var(--peach); }
+main { width:min(1140px, calc(100% - 42px)); margin:0 auto 60px; }
+.hero { display:grid; grid-template-columns:minmax(0,1fr) 150px; align-items:center; gap:28px; margin:40px auto 26px; padding:42px 42px; border-radius:28px; border:4px solid white; background:linear-gradient(115deg,#ffe3d2,#e7f2fb 60%,#fff0bf); box-shadow:0 8px 28px #76503d13; }
+.hero h1 { font:700 clamp(42px,6vw,70px)/1 'Fredoka',sans-serif; margin:0 0 14px; letter-spacing:-.5px; }
+.hero p { font-weight:700; font-size:clamp(16px,2.4vw,20px); max-width:650px; margin:0; line-height:1.65; }
+.hero .note { font:600 25px 'Caveat',cursive; margin-top:12px; }
+.polaroid { margin:0; background:white; padding:8px 8px 12px; border-radius:10px; transform:rotate(5deg); box-shadow:0 5px 12px #76503d24; text-align:center; }
+.polaroid img { display:block; width:100%; aspect-ratio:1; object-fit:cover; border-radius:6px; }
+.polaroid figcaption { margin-top:7px; font:700 20px 'Caveat',cursive; line-height:1; }
+.filter { border:1px dashed var(--line); background:#fffdf8; padding:20px; border-radius:22px; margin-bottom:30px; }
+.filter h2 { margin:0 0 13px; font:600 25px 'Fredoka',sans-serif; }
+.years { display:flex; flex-wrap:wrap; gap:8px; }
+.year-button { cursor:pointer; border:0; background:var(--blue); border-radius:100px; font-size:14px; font-weight:900; padding:10px 18px; min-height:42px; }
+.year-button:nth-child(even) { background:var(--peach); }
+.year-button[aria-pressed=true] { background:var(--brown); color:white; }
+.filter-bottom { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:17px; }
+.filter-bottom label { font-weight:800; }
+select { margin-left:8px; max-width:100%; padding:10px 14px; background:white; border:1px solid var(--line); border-radius:16px; }
+#results { margin:0; font-weight:700; font-size:14px; }
+.year-group { margin-bottom:34px; }
+.year-heading { display:flex; align-items:center; gap:14px; margin:0 0 17px; font:600 34px 'Fredoka',sans-serif; }
+.year-heading::after { content:""; width:100%; height:1px; border-top:1px dashed #dcbfa9; }
+.year-heading span { background:var(--peach); min-width:104px; padding:7px 15px; border-radius:16px; text-align:center; }
+.year-group:nth-of-type(even) .year-heading span { background:var(--blue); }
+.cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:stretch; }
+.memory-card { min-width:0; border:3px solid white; border-radius:23px; background:#fff; box-shadow:0 7px 21px #76503d12; display:flex; flex-direction:column; overflow:hidden; }
+.memory-card[hidden], .year-group[hidden] { display:none !important; }
+.photo { margin:9px 9px 0; overflow:hidden; background:var(--peach); border-radius:15px; aspect-ratio:16/9; position:relative; display:flex; align-items:center; justify-content:center; }
+.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+.photo.placeholder { background:linear-gradient(145deg,#ffe0cb,#d9eefa); padding:20px; }
+.photo.placeholder span { font:700 30px 'Caveat',cursive; text-align:center; }
+.memory-card[data-artists="Gemini"] .photo.placeholder { background:var(--peach); }
+.memory-card[data-artists="Fourth"] .photo.placeholder { background:var(--blue); }
+.memory-card[data-artists="Look Khunnoo"] .photo.placeholder { background:var(--yellow); }
+.card-body { padding:16px 17px 19px; display:flex; flex-direction:column; flex:1; }
+.date { font-size:12px; font-weight:900; text-transform:uppercase; letter-spacing:.5px; color:#97633f; }
+.artist { align-self:flex-start; margin-top:8px; font-size:12px; font-weight:800; padding:4px 10px; background:#fff0bb; border-radius:100px; }
+.memory-card[data-artists="Gemini"] .artist { background:var(--peach); }
+.memory-card[data-artists="Fourth"] .artist { background:var(--blue); }
+.memory-card[data-artists="Look Khunnoo"] .artist { background:var(--pink); }
+.card-body h3 { margin:10px 0 8px; font:600 22px/1.26 'Fredoka', 'Nunito',sans-serif; overflow-wrap:anywhere; }
+.card-body p { font-size:14px; line-height:1.65; margin:0 0 16px; }
+.links { display:flex; flex-wrap:wrap; align-items:flex-start; gap:7px; margin-top:auto; }
+.links a { display:inline-block; font-size:12px; font-weight:900; background:#fff0e1; padding:9px 13px; border-radius:100px; }
+.links a:hover { background:#ffe0cb; }
+.links .source { background:#edf5fa; }
+.creator { text-align:center; background:linear-gradient(115deg,#ffe0cb,#e4f1fb,#fff0bb); border:3px solid white; border-radius:25px; margin-top:45px; padding:32px 24px; }
+.creator h2 { font:600 30px 'Fredoka',sans-serif; margin:0 0 8px; }
+.creator p { max-width:640px; margin:0 auto 18px; line-height:1.65; }
+.creator a { display:inline-block; padding:12px 23px; border-radius:30px; font-weight:900; background:#a9532a; color:white; }
+footer { text-align:center; padding:30px 20px; background:#fff0df; font:600 22px 'Caveat',cursive; }
+footer small { font:700 12px 'Nunito',sans-serif; display:block; margin-top:6px; }
+#empty { text-align:center; padding:35px 15px; background:white; border-radius:20px; }
+@media(max-width:900px) { header { flex-direction:column; gap:6px; padding:10px 4%; } nav a { font-size:12px; padding:8px 10px; } .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:560px) { main { width:calc(100% - 28px); } header { position:static; } nav { gap:2px; } nav a { padding:6px 9px; } .hero { grid-template-columns:minmax(0,1fr); margin-top:21px; padding:25px 20px; text-align:center; gap:15px; } .hero p { font-size:16px; } .polaroid { width:112px; margin:auto; } .filter { padding:15px; } .year-button { padding:8px 13px; min-height:39px; } .filter-bottom { flex-direction:column; align-items:flex-start; } .cards { grid-template-columns:minmax(0,1fr); gap:16px; } .card-body h3 { font-size:21px; } .year-heading { font-size:29px; } .creator { padding:25px 15px; } }
+@media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="../index.html">BOKBII <span>WORLD ♡</span></a>
+<nav aria-label="Main navigation">
+<a href="../index.html">HOME</a>
+<a href="archive.html">ARCHIVE</a>
+<a href="series.html">SERIES CORNER</a>
+<a href="memory-lane.html" class="active" aria-current="page">MEMORY LANE</a>
+<a href="../index.html#about">ABOUT</a>
+<a href="../index.html#contact">CONTACT</a>
+</nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="page-title">
+  <div><h1 id="page-title">Memory <span>Lane ♡</span></h1><p>From the early days to the biggest stages, a scrapbook of Gemini, Fourth and Look Khunnoo's journey.</p><p class="note">Every memory has a special place here.</p></div>
+  <figure class="polaroid"><img src="../assets/look-khunnoo.jpg" alt="Look Khunnoo"><figcaption>Our small universe ♡</figcaption></figure>
+</section>
+<section class="filter" aria-label="Filter memories">
+  <h2>Choose a year ♡</h2>
+  <div class="years" id="yearButtons">
+    <button class="year-button" type="button" data-year="all" aria-pressed="true">All years</button>
+    <button class="year-button" type="button" data-year="2018" aria-pressed="false">2018</button>
+    <button class="year-button" type="button" data-year="2019" aria-pressed="false">2019</button>
+    <button class="year-button" type="button" data-year="2020" aria-pressed="false">2020</button>
+    <button class="year-button" type="button" data-year="2021" aria-pressed="false">2021</button>
+    <button class="year-button" type="button" data-year="2022" aria-pressed="false">2022</button>
+    <button class="year-button" type="button" data-year="2023" aria-pressed="false">2023</button>
+    <button class="year-button" type="button" data-year="2024" aria-pressed="false">2024</button>
+    <button class="year-button" type="button" data-year="2025" aria-pressed="false">2025</button>
+    <button class="year-button" type="button" data-year="2026" aria-pressed="false">2026</button>
+  </div>
+  <div class="filter-bottom">
+    <label for="artist">Explore by artist
+      <select id="artist"><option value="all">Everyone</option><option>Gemini</option><option>Fourth</option><option>GeminiFourth</option><option>Look Khunnoo</option></select>
+    </label>
+    <p id="results" aria-live="polite">Showing all memories</p>
+  </div>
+</section>
+<div id="timeline">
+<section class="year-group" data-year="2018" aria-labelledby="year-2018">
+<h2 class="year-heading" id="year-2018"><span>2018</span></h2>
+<div class="cards">
+<article class="memory-card" data-artists="Gemini">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/jYprLFRmPMw/maxresdefault.jpg" data-video="jYprLFRmPMw" alt="Before the spotlight: Septave" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">30 Aug 2018 · Upload</div>
+<div class="artist">Gemini</div>
+<h3>Before the spotlight: Septave</h3>
+<p>An early glimpse of Gemini&#x27;s music journey, from an introduction to the band Septave.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=jYprLFRmPMw" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: Grammy Vocal Studio</p>
+</div></article>
+</div>
+</section>
+<section class="year-group" data-year="2019" aria-labelledby="year-2019">
+<h2 class="year-heading" id="year-2019"><span>2019</span></h2>
+<div class="cards">
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/iTuUr9CksCI/maxresdefault.jpg" data-video="iTuUr9CksCI" alt="Thailand School Star 2019" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">23 Nov 2019 · Event</div>
+<div class="artist">GeminiFourth</div>
+<h3>Thailand School Star 2019</h3>
+<p>Gemini and Fourth both competed in the talent competition. Fourth won the male category; the official final-day video was uploaded on 29 November.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=iTuUr9CksCI" target="_blank" rel="noopener noreferrer">Watch original video ↗</a><a class="source" href="https://x.com/GMMTV/status/1198232843723214850" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+</div>
+</section>
+<section class="year-group" data-year="2020" aria-labelledby="year-2020">
+<h2 class="year-heading" id="year-2020"><span>2020</span></h2>
+<div class="cards">
+<article class="memory-card" data-artists="Fourth">
+<div class="photo placeholder"><span>Broadcast ♡</span></div>
+<div class="card-body">
+<div class="date">25 Sep 2020 · Broadcast</div>
+<div class="artist">Fourth</div>
+<h3>STEAM Gen เกมวัดกึ๋น ตอน น้ำใสไร้ขวด</h3>
+<p>Fourth takes part in an ALTV educational programme about creativity and science.</p>
+<div class="links"><a class="source" href="https://altv.thaipbs.or.th/programs/knowledge-pool/5f6db91b3ce21eeb89c3a89c?type=episode" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: ALTV / Thai PBS</p>
+</div></article>
+</div>
+</section>
+<section class="year-group" data-year="2021" aria-labelledby="year-2021">
+<h2 class="year-heading" id="year-2021"><span>2021</span></h2>
+<div class="cards">
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/G1X3sDOY7sQ/maxresdefault.jpg" data-video="G1X3sDOY7sQ" alt="แฟนผมเป็นประธานนักเรียน (My School President) — pilot" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">1 Dec 2021 · Announcement</div>
+<div class="artist">GeminiFourth</div>
+<h3>แฟนผมเป็นประธานนักเรียน (My School President) — pilot</h3>
+<p>The GMMTV 2022 lineup introduces the original pilot for the school romance.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=G1X3sDOY7sQ" target="_blank" rel="noopener noreferrer">Watch official pilot ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/g5eXTke9Cvs/maxresdefault.jpg" data-video="g5eXTke9Cvs" alt="พระจันทร์มันไก่ (Moonlight Chicken) — pilot" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">1 Dec 2021 · Announcement</div>
+<div class="artist">GeminiFourth</div>
+<h3>พระจันทร์มันไก่ (Moonlight Chicken) — pilot</h3>
+<p>The original pilot gives fans an early look at the ensemble drama that would later feature Heart and Li Ming.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=g5eXTke9Cvs" target="_blank" rel="noopener noreferrer">Watch official pilot ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+</div>
+</section>
+<section class="year-group" data-year="2022" aria-labelledby="year-2022">
+<h2 class="year-heading" id="year-2022"><span>2022</span></h2>
+<div class="cards">
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/KoAxNq7Qz-0/maxresdefault.jpg" data-video="KoAxNq7Qz-0" alt="แค่เพื่อนครับเพื่อน (Bad Buddy) — cameo" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">7 Jan 2022 · Upload</div>
+<div class="artist">GeminiFourth</div>
+<h3>แค่เพื่อนครับเพื่อน (Bad Buddy) — cameo</h3>
+<p>Gemini and Fourth appear as school juniors in Episode 10, Part 3. Their scene runs from 2:56–4:28, verified by Nita.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=KoAxNq7Qz-0&amp;t=176s" target="_blank" rel="noopener noreferrer">Watch cameo ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/kc5wsg2c4lM/maxresdefault.jpg" data-video="kc5wsg2c4lM" alt="Safe House Season 4" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">5–11 Sep 2022 · Broadcast</div>
+<div class="artist">GeminiFourth</div>
+<h3>Safe House Season 4</h3>
+<p>A week of livestream memories with the cast. Fourth wins the competition at the grand finale on 11 September.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=kc5wsg2c4lM" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/XC50fpgLCqI/maxresdefault.jpg" data-video="XC50fpgLCqI" alt="แฟนผมเป็นประธานนักเรียน (My School President)" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">2 Dec 2022 · Premiere</div>
+<div class="artist">GeminiFourth</div>
+<h3>แฟนผมเป็นประธานนักเรียน (My School President)</h3>
+<p>Tinn and Gun begin their story: friendship, school music, dreams and first love.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=XC50fpgLCqI" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+</div>
+</section>
+<section class="year-group" data-year="2023" aria-labelledby="year-2023">
+<h2 class="year-heading" id="year-2023"><span>2023</span></h2>
+<div class="cards">
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/ug1kDpXvzg8/maxresdefault.jpg" data-video="ug1kDpXvzg8" alt="พระจันทร์มันไก่ (Moonlight Chicken)" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">8 Feb 2023 · Premiere</div>
+<div class="artist">GeminiFourth</div>
+<h3>พระจันทร์มันไก่ (Moonlight Chicken)</h3>
+<p>A new chapter as Gemini portrays Heart and Fourth plays Li Ming in the ensemble drama.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=ug1kDpXvzg8" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/8JuGjtIJhWs/maxresdefault.jpg" data-video="8JuGjtIJhWs" alt="Our Skyy 2: My School President" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">17–18 May 2023 · Broadcast</div>
+<div class="artist">GeminiFourth</div>
+<h3>Our Skyy 2: My School President</h3>
+<p>The two-part special revisits Tinn and Gun in a playful alternate universe.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=8JuGjtIJhWs" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/j5Z3HjENnqc/maxresdefault.jpg" data-video="j5Z3HjENnqc" alt="Gemini Fourth My Turn Concert" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">26–27 Aug 2023 · Event</div>
+<div class="artist">GeminiFourth</div>
+<h3>Gemini Fourth My Turn Concert</h3>
+<p>Two concert dates at IMPACT Arena in Thailand — a major stage milestone for the duo.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=j5Z3HjENnqc" target="_blank" rel="noopener noreferrer">Watch official video ↗</a><a class="source" href="https://www.thaiticketmajor.com/concert/gemini-fourth-my-turn-concert.html" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+</div>
+</section>
+<section class="year-group" data-year="2024" aria-labelledby="year-2024">
+<h2 class="year-heading" id="year-2024"><span>2024</span></h2>
+<div class="cards">
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo placeholder"><span>Award ♡</span></div>
+<div class="card-body">
+<div class="date">2 Jan 2024 · Award</div>
+<div class="artist">GeminiFourth</div>
+<h3>Thai Best Artist Awards</h3>
+<p>Gemini and Fourth receive the Thai Best Artist award at the 33rd Seoul Music Awards in Bangkok.</p>
+<div class="links"><a class="source" href="https://www.theoneenterprise.com/en/thaibestartist/" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: The One Enterprise</p>
+</div></article>
+<article class="memory-card" data-artists="Look Khunnoo">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/5vQvOG2eanU/maxresdefault.jpg" data-video="5vQvOG2eanU" alt="LOOK KHUNNOO | MY IDEAL FAN" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">27 Mar 2024 · Upload</div>
+<div class="artist">Look Khunnoo</div>
+<h3>LOOK KHUNNOO | MY IDEAL FAN</h3>
+<p>GMMTV introduces the Look Khunnoo representative for GeminiFourth fans in an official video for Love Out Loud Fan Fest.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=5vQvOG2eanU" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/azwcoAD6l3E/maxresdefault.jpg" data-video="azwcoAD6l3E" alt="เขียนรักด้วยยางลบ (My Love Mix-Up!)" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">7 Jun 2024 · Premiere</div>
+<div class="artist">GeminiFourth</div>
+<h3>เขียนรักด้วยยางลบ (My Love Mix-Up!)</h3>
+<p>Gemini and Fourth return to the screen as Kongthap and Atom.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=azwcoAD6l3E" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth|Look Khunnoo">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/cN96jgyPJKU/maxresdefault.jpg" data-video="cN96jgyPJKU" alt="ลบยัง (Re-move on) — GeminiFourth × Look Khunnoo" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">30 Aug 2024 · Upload</div>
+<div class="artist">GeminiFourth · Look Khunnoo</div>
+<h3>ลบยัง (Re-move on) — GeminiFourth × Look Khunnoo</h3>
+<p>An official concert-related video featuring the duo alongside Look Khunnoo.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=cN96jgyPJKU" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/-Y_eyXWTqUg/maxresdefault.jpg" data-video="-Y_eyXWTqUg" alt="Gemini Fourth Run The World Concert" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">31 Aug–1 Sep 2024 · Event</div>
+<div class="artist">GeminiFourth</div>
+<h3>Gemini Fourth Run The World Concert</h3>
+<p>Two days of performances at IMPACT Arena, with the duo&#x27;s official concert spot to look back on.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=-Y_eyXWTqUg" target="_blank" rel="noopener noreferrer">Watch official video ↗</a><a class="source" href="https://www.ryt9.com/s/prg/3544854" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+</div>
+</section>
+<section class="year-group" data-year="2025" aria-labelledby="year-2025">
+<h2 class="year-heading" id="year-2025"><span>2025</span></h2>
+<div class="cards">
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/awOWFGDL4Wk/maxresdefault.jpg" data-video="awOWFGDL4Wk" alt="Bites of Promise" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">27 Aug 2025 · Upload</div>
+<div class="artist">GeminiFourth</div>
+<h3>Bites of Promise</h3>
+<p>The first episode of the duo&#x27;s micro-series arrives. Find the rest in the Series Corner.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=awOWFGDL4Wk" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/70nS4ZQ4AHs/maxresdefault.jpg" data-video="70nS4ZQ4AHs" alt="Gemini Fourth A.W.A.K.E Concert" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">30–31 Aug 2025 · Event</div>
+<div class="artist">GeminiFourth</div>
+<h3>Gemini Fourth A.W.A.K.E Concert</h3>
+<p>Two concert dates at IMPACT Arena, celebrating another chapter of their music and stage journey.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=70nS4ZQ4AHs" target="_blank" rel="noopener noreferrer">Watch official video ↗</a><a class="source" href="https://www.impact.co.th/en/visitors/event-calendar/concert/gemini-fourth-a-w-a-k-e-concert" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="Gemini">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/CG7AFjr5W8Q/maxresdefault.jpg" data-video="CG7AFjr5W8Q" alt="เกมทอยทะลุมิติ (The Dark Dice)" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">10 Sep 2025 · Premiere</div>
+<div class="artist">Gemini</div>
+<h3>เกมทอยทะลุมิติ (The Dark Dice)</h3>
+<p>Gemini takes on the role of Samut in the survival-thriller drama.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=CG7AFjr5W8Q" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+</div>
+</section>
+<section class="year-group" data-year="2026" aria-labelledby="year-2026">
+<h2 class="year-heading" id="year-2026"><span>2026</span></h2>
+<div class="cards">
+<article class="memory-card" data-artists="Fourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/pIwWlvF3x3g/maxresdefault.jpg" data-video="pIwWlvF3x3g" alt="กฤษดาพาราไดซ์ (Kijsada Paradise)" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">14 May 2026 · Upload</div>
+<div class="artist">Fourth</div>
+<h3>กฤษดาพาราไดซ์ (Kijsada Paradise)</h3>
+<p>The official trailer for Fourth&#x27;s film is released.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=pIwWlvF3x3g" target="_blank" rel="noopener noreferrer">Watch original video ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: 13 Studio</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/9rPBmHoxQX4/maxresdefault.jpg" data-video="9rPBmHoxQX4" alt="เด็กชายไม่ไปสวรรค์ (Ticket to Heaven)" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">30 May 2026 · Premiere</div>
+<div class="artist">GeminiFourth</div>
+<h3>เด็กชายไม่ไปสวรรค์ (Ticket to Heaven)</h3>
+<p>Gemini and Fourth embark on new roles in the drama as Barth and Tanrak.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=9rPBmHoxQX4" target="_blank" rel="noopener noreferrer">Watch original video ↗</a><a class="source" href="https://www.gmm-tv.com/news/4255/" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="Look Khunnoo">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/uZF2bxBXSMM/maxresdefault.jpg" data-video="uZF2bxBXSMM" alt="Happy Family" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">3 Aug 2026 · Upload</div>
+<div class="artist">Look Khunnoo</div>
+<h3>Happy Family</h3>
+<p>Look Khunnoo joins the GMMTV mascot family for an official music video.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=uZF2bxBXSMM" target="_blank" rel="noopener noreferrer">Watch original video ↗</a><a class="source" href="https://www.gmm-tv.com/news/4365/" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV RECORDS</p>
+</div></article>
+<article class="memory-card" data-artists="Gemini">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/0OafzByorWQ/maxresdefault.jpg" data-video="0OafzByorWQ" alt="Gemini ART-VENTURE Concert" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">4–6 Sep 2026 · Event</div>
+<div class="artist">Gemini</div>
+<h3>Gemini ART-VENTURE Concert</h3>
+<p>Gemini&#x27;s first full-scale solo concert at BITEC Live. The official concert video was uploaded on 18 September.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=0OafzByorWQ" target="_blank" rel="noopener noreferrer">Watch official video ↗</a><a class="source" href="https://www.bitec.co.th/event/gemini-art-venture-concert" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="Fourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/BMzeSAQnl5Y/maxresdefault.jpg" data-video="BMzeSAQnl5Y" alt="OH MY FOURTH CONCERT" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">16–18 Oct 2026 · Event</div>
+<div class="artist">Fourth</div>
+<h3>OH MY FOURTH CONCERT</h3>
+<p>Fourth&#x27;s first solo concert takes place across three dates at BITEC Live. Revisit the official behind-the-scenes feature.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=BMzeSAQnl5Y" target="_blank" rel="noopener noreferrer">Watch official video ↗</a><a class="source" href="https://www.gmm-tv.com/news/4462/" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth|Gemini|Fourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/BxoDDMjgyE0/maxresdefault.jpg" data-video="BxoDDMjgyE0" alt="GMMTVNEXT — the 2027 lineup" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">3 Nov 2026 · Announcement</div>
+<div class="artist">GeminiFourth · Gemini · Fourth</div>
+<h3>GMMTVNEXT — the 2027 lineup</h3>
+<p>The HALO is announced for GeminiFourth, alongside Shooting Stars for Gemini and Pie and the 7 Witches for Fourth. These are lineup announcements, not premiere dates.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=BxoDDMjgyE0" target="_blank" rel="noopener noreferrer">Watch official pilot ↗</a><a class="source" href="https://www.gmm-tv.com/news/4516/" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="Fourth">
+<div class="photo"><img loading="lazy" src="https://i.ytimg.com/vi/q0KVndy_O3E/maxresdefault.jpg" data-video="q0KVndy_O3E" alt="ปาฏิหาริย์ข้ามกาลเวลา (Scarlet Heart Ullavee)" width="1280" height="720"></div>
+<div class="card-body">
+<div class="date">4 Nov 2026 · Premiere</div>
+<div class="artist">Fourth</div>
+<h3>ปาฏิหาริย์ข้ามกาลเวลา (Scarlet Heart Ullavee)</h3>
+<p>Fourth stars as Prince Jom Harn in the ensemble period drama.</p>
+<div class="links"><a href="https://www.youtube.com/watch?v=q0KVndy_O3E" target="_blank" rel="noopener noreferrer">Watch original video ↗</a><a class="source" href="https://www.gmm-tv.com/news/4497/" target="_blank" rel="noopener noreferrer">Date / event source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV OFFICIAL</p>
+</div></article>
+<article class="memory-card" data-artists="GeminiFourth">
+<div class="photo placeholder"><span>Event ♡</span></div>
+<div class="card-body">
+<div class="date">11–25 Dec 2026 · Event</div>
+<div class="artist">GeminiFourth</div>
+<h3>รักแห่งสยาม The Musical (Love of Siam The Musical)</h3>
+<p>Gemini and Fourth take on the roles of Tong and Mew in the stage musical at Muangthai Rachadalai Theatre.</p>
+<div class="links"><a class="source" href="https://www.gmm-tv.com/news/4506" target="_blank" rel="noopener noreferrer">Official source ↗</a></div>
+<p style="font-size:11px;margin:9px 0 0;opacity:.85">Source: GMMTV</p>
+</div></article>
+</div>
+</section>
+
+</div>
+<p id="empty" hidden>No memories match this selection yet. Try another artist or year ♡</p>
+<section class="creator">
+<h2>Have a memory to add? ♡</h2>
+<p>This is a growing collection of selected, publicly documented milestones. Help us preserve their journey by sending a public source, date or correction to Nita.</p>
+<a href="../index.html#contact">Share a memory with Nita →</a>
+</section>
+</main>
+<footer>Made with love, by Nita, for our small universe ♡<small>BOKBII WORLD · Unofficial fan-made archive</small></footer>
+<script>
+(function () {
+    const buttons = [...document.querySelectorAll('.year-button')];
+    const groups = [...document.querySelectorAll('.year-group')];
+    const artist = document.getElementById('artist');
+    const results = document.getElementById('results');
+    const empty = document.getElementById('empty');
+    let selectedYear = 'all';
+    function filter() {
+        let count = 0;
+        groups.forEach(group => {
+            let groupCount = 0;
+            group.querySelectorAll('.memory-card').forEach(card => {
+                const visible = (selectedYear === 'all' || group.dataset.year === selectedYear) &&
+                    (artist.value === 'all' || card.dataset.artists.split('|').includes(artist.value));
+                card.hidden = !visible;
+                if (visible) groupCount++;
+            });
+            group.hidden = groupCount === 0;
+            count += groupCount;
+        });
+        results.textContent = count + (count === 1 ? ' memory' : ' memories') + ' found';
+        empty.hidden = count !== 0;
+    }
+    buttons.forEach(button => button.addEventListener('click', () => {
+        selectedYear = button.dataset.year;
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        filter();
+    }));
+    artist.addEventListener('change', filter);
+    document.querySelectorAll('img[data-video]').forEach(img => {
+        let triedFallback = false;
+        const fallback = () => {
+            if (!triedFallback) {
+                triedFallback = true;
+                img.src = 'https://i.ytimg.com/vi/' + img.dataset.video + '/hqdefault.jpg';
+            } else {
+                const photo = img.parentElement;
+                const label = document.createElement('span');
+                label.textContent = 'Memory ♡';
+                photo.classList.add('placeholder');
+                img.replaceWith(label);
+            }
+        };
+        img.addEventListener('error', fallback);
+        img.addEventListener('load', () => { if (!triedFallback && img.naturalWidth < 200) fallback(); });
+        if (img.complete && img.naturalWidth < 200) fallback();
+    });
+    filter();
+})();
+</script>
+</body>
+</html>
