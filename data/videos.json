@@ -1,6 +1,104 @@
 {
-  "website": "BOKBI WORLD",
+  "website": "BOKBII WORLD",
   "description": "GeminiFourth Video Archive",
   "version": 1,
-  "videos": []
+  "videos": [
+    {
+      "id": "Vx9M_fvgWjU",
+      "title": "Get to know Gemini | Thailand School Star 2019",
+      "originalTitle": "มารู้จัก เจมีไนน์ นรวิชญ์ | Thailand School Star 2019 Presented By SAMSUNG Galaxy A",
+      "date": "2019-10-17",
+      "uploadDate": "2019-10-17",
+      "eventDate": null,
+      "artist": "Gemini",
+      "category": "Program",
+      "platform": "YouTube",
+      "creator": "GMMTV OFFICIAL",
+      "official": true,
+      "language": "Thai",
+      "url": "https://www.youtube.com/watch?v=Vx9M_fvgWjU",
+      "description": "Meet Gemini during his participation in Thailand School Star 2019 as contestant TSS09. An early memory from before his acting debut.",
+      "tags": [
+        "Gemini",
+        "เจมีไนน์",
+        "Thailand School Star",
+        "TSS09",
+        "2019"
+      ]
+    },
+    {
+      "id": "F6gp2usVf24",
+      "title": "Get to know Fourth | Thailand School Star 2019",
+      "originalTitle": "มารู้จัก โฟร์ท ณัฐวรรธน์ | Thailand School Star 2019 Presented By SAMSUNG Galaxy A",
+      "date": "2019-10-17",
+      "uploadDate": "2019-10-17",
+      "eventDate": null,
+      "artist": "Fourth",
+      "category": "Program",
+      "platform": "YouTube",
+      "creator": "GMMTV OFFICIAL",
+      "official": true,
+      "language": "Thai",
+      "url": "https://www.youtube.com/watch?v=F6gp2usVf24",
+      "description": "Meet Fourth as contestant TSS04 during Thailand School Star 2019, the competition he would go on to win in the male category.",
+      "tags": [
+        "Fourth",
+        "โฟร์ท",
+        "Thailand School Star",
+        "TSS04",
+        "2019"
+      ]
+    },
+    {
+      "id": "iTuUr9CksCI",
+      "title": "Thailand School Star 2019 | Final Day",
+      "originalTitle": "Thailand School Star 2019 Presented by Samsung Galaxy A l Final Day",
+      "date": "2019-11-29",
+      "uploadDate": "2019-11-29",
+      "eventDate": "2019-11-23",
+      "artist": "GeminiFourth",
+      "category": "Event",
+      "platform": "YouTube",
+      "creator": "GMMTV OFFICIAL",
+      "official": true,
+      "language": "Thai",
+      "url": "https://www.youtube.com/watch?v=iTuUr9CksCI",
+      "description": "Highlights from the Thailand School Star 2019 final, in which Gemini and Fourth participated and Fourth won the male category. An important milestone before their later work as a pair.",
+      "tags": [
+        "Gemini",
+        "Fourth",
+        "GeminiFourth",
+        "Thailand School Star",
+        "Final Day",
+        "2019",
+        "Memory Lane"
+      ]
+    },
+    {
+      "id": "QUr8-TAv_XA",
+      "title": "Tawan the Wanderer EP.13 | Fourth and Earn at the Red Cross Fair",
+      "originalTitle": "เต - อาร์ม ไปเที่ยวงานกาชาดกับน้องใหม่ เอิร์น - โฟร์ท | เตร็ดเตร่ Fest กับ เต ตะวัน EP.13 [Eng Sub]",
+      "date": "2019-12-23",
+      "uploadDate": "2019-12-23",
+      "eventDate": null,
+      "artist": "Fourth",
+      "category": "Program",
+      "platform": "YouTube",
+      "creator": "GMMTV OFFICIAL",
+      "official": true,
+      "language": "Thai",
+      "url": "https://www.youtube.com/watch?v=QUr8-TAv_XA",
+      "description": "Fourth and Earn join Tay Tawan and Arm at the Red Cross Fair following their Thailand School Star 2019 victories.",
+      "tags": [
+        "Fourth",
+        "โฟร์ท",
+        "Tay Tawan",
+        "Arm",
+        "Earn",
+        "Variety Show",
+        "English Subtitles",
+        "2019"
+      ]
+    }
+  ]
 }
